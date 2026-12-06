@@ -171,7 +171,7 @@ pub fn TalesSection() -> impl IntoView {
                                 "ALSO ON THE SHELF · SIDE TALES"
                             </h3>
                             <span class="font-mono text-xs tracking-[0.18em] text-[#62584F] uppercase">
-                                "3D WEBGL · HOUSING · PRIVACY · CORE"
+                                "3D WEBGL · PRIVACY UTILITY"
                             </span>
                         </div>
                         <div data-tales-kunai class="hidden sm:block">
@@ -181,7 +181,7 @@ pub fn TalesSection() -> impl IntoView {
 
                     <div
                         data-side-grid
-                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+                        class="grid grid-cols-1 sm:grid-cols-2 gap-5"
                     >
                         {SIDE_QUESTS.iter().map(|sq| view! {
                             <div
