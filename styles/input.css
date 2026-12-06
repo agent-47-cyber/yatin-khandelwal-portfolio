@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@source "../index.html";
+@source "../src";
+
+/*
+ * Ghost of Tsushima — Locked Crimson & Sumi-e Editorial Palette (Rust + WASM Edition)
+ */
+:root {
+  color-scheme: light;
+  --sumi-ink: #110e0d;
+  --washi: #f4efe6;
+  --washi-muted: #e9e1d4;
+  --ink-primary: #1a1614;
+  --ink-secondary: #62584f;
+  --accent: #b52328;
+  --accent-soft: rgba(181, 35, 40, 0.14);
+  --ginkgo: #c98e27;
+  --font-impact: "Anton", Impact, sans-serif;
+  --font-jp: "Shippori Mincho", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@theme inline {
+  --font-impact: var(--font-impact), Impact, sans-serif;
+  --font-jp: var(--font-jp), Georgia, serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-display: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+}
+
+html,
+body {
+  background-color: var(--sumi-ink);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  min-height: 100%;
+}
+
+@media (pointer: fine) {
+  html.katana-cursor-active,
+  html.katana-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+.washi-surface {
+  background-color: var(--washi);
+  color: var(--ink-primary);
+  background-image: radial-gradient(
+    rgba(26, 22, 20, 0.035) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+
+.ink-surface {
+  background-color: var(--sumi-ink);
+  color: #f8f2ea;
+}
+
+.washi-scroll {
+  background-color: var(--washi);
+  color: var(--ink-primary);
+}
+
+.seal-crimson {
+  background-color: var(--accent);
+  color: #f8f2ea;
+}
+
+::selection {
+  background: var(--accent);
+  color: #f8f2ea;
+}
+
+.katana-interactive {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.katana-interactive:active {
+  transform: scale(0.97);
+}
+
+.arsenal-sticky-card {
+  top: calc(56px + var(--stack-idx, 0) * 28px);
+}
+
+@media (min-width: 640px) {
+  .arsenal-sticky-card {
+    top: calc(56px + var(--stack-idx, 0) * 40px);
+  }
+}
