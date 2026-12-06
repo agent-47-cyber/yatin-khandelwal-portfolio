@@ -612,21 +612,8 @@ export const SIDE_QUESTS: SideQuest[] = [
     tsushimaBg: "/tsushima/gallery/tsushima-23.jpg",
   },
   {
-    id: "pg-project",
-    code: "SIDE TALE II",
-    title: "PG PROJECT",
-    genre: "Full-Stack Housing App",
-    summary:
-      "Full-stack paying-guest accommodation discovery web platform built with Next.js App Router, TypeScript, and Supabase SSR auth & database integration.",
-    stack: ["Next.js", "TypeScript", "Supabase SSR", "Tailwind CSS"],
-    githubUrl: "https://github.com/agent-47-cyber/PG_PROJECT",
-    liveUrl: "https://pg-project-two.vercel.app",
-    sceneId: "tsushima-20",
-    tsushimaBg: "/tsushima/gallery/tsushima-20.jpg",
-  },
-  {
     id: "watermark-remover",
-    code: "SIDE TALE III",
+    code: "SIDE TALE II",
     title: "SYNTHID REMOVER",
     genre: "Privacy Utility",
     summary:
@@ -635,18 +622,6 @@ export const SIDE_QUESTS: SideQuest[] = [
     githubUrl: "https://github.com/agent-47-cyber/syth-id-and-watermarks-remover",
     sceneId: "tsushima-16",
     tsushimaBg: "/tsushima/gallery/tsushima-16.jpg",
-  },
-  {
-    id: "devops-syllabus",
-    code: "SIDE TALE IV",
-    title: "DEVOPS CS-F-16",
-    genre: "Zero-Framework Core",
-    summary:
-      "Minimalist engineering portfolio built strictly within college DevOps syllabus constraints—proving solid fundamentals without relying on heavy frameworks.",
-    stack: ["JavaScript", "HTML/CSS", "Git Workflows"],
-    githubUrl: "https://github.com/agent-47-cyber/DEVOPS-2026-CS-F-16",
-    sceneId: "tsushima-07",
-    tsushimaBg: "/tsushima/gallery/tsushima-07.jpg",
   },
 ];
 

@@ -415,7 +415,7 @@ export function TalesSection() {
                 ALSO ON THE SHELF · SIDE TALES
               </h3>
               <span className="font-mono text-xs tracking-[0.18em] text-[#62584F] uppercase">
-                3D WEBGL · HOUSING · PRIVACY · CORE
+                3D WEBGL · PRIVACY UTILITY
               </span>
             </div>
             <div data-tales-kunai className="hidden sm:block">
@@ -425,7 +425,7 @@ export function TalesSection() {
 
           <div
             data-side-grid
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-5"
           >
             {SIDE_QUESTS.map((sq) => (
               <div
