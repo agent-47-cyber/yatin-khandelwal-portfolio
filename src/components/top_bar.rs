@@ -43,9 +43,9 @@ pub fn TsushimaTopBar(scroll_progress: ReadSignal<f64>) -> impl IntoView {
                 >
                     <span class="relative flex h-9 w-9 items-center justify-center transition-transform duration-300 group-hover:scale-110">
                         <img
-                            src="/icon.svg?v=yk4"
-                            alt=format!("{} Crest", SITE_CONFIG.initials)
-                            class="h-9 w-9 object-contain drop-shadow-[0_0_10px_rgba(255,36,56,0.45)]"
+                            src="/yk-logo.png?v=yk5"
+                            alt=format!("{} Tsushima Crest", SITE_CONFIG.initials)
+                            class="h-9 w-9 rounded-full object-contain drop-shadow-[0_0_8px_rgba(181,35,40,0.45)]"
                         />
                     </span>
                     <span class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#F8F2EA]">

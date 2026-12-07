@@ -45,9 +45,9 @@ pub fn MissionDetailPage() -> impl IntoView {
                                     >
                                         <span class="relative flex h-9 w-9 items-center justify-center">
                                             <img
-                                                src="/icon.svg?v=yk4"
-                                                alt=format!("{} Crest", SITE_CONFIG.initials)
-                                                class="h-9 w-9 object-contain"
+                                                src="/yk-logo.png?v=yk5"
+                                                alt=format!("{} Tsushima Crest", SITE_CONFIG.initials)
+                                                class="h-9 w-9 rounded-full object-contain"
                                             />
                                         </span>
                                         <span>"← ALL WORK"</span>
