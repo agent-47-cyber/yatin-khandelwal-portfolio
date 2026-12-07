@@ -859,12 +859,12 @@ export const LOADOUT_LAYERS: LoadoutLayer[] = [
     code: "02",
     label: "FRONTEND & 3D MOTION",
     items: [
-      { name: "Next.js", missions: ["citypulse", "devscope-ai", "wisdom-computers", "orbit-3d", "pg-project"] },
+      { name: "Next.js", missions: ["citypulse", "devscope-ai", "wisdom-computers", "orbit-3d"] },
       { name: "React", missions: ["citypulse", "devscope-ai", "wisdom-computers", "orbit-3d"] },
       { name: "Three.js / WebGL", missions: ["orbit-3d"] },
       { name: "GSAP ScrollTrigger", missions: ["citypulse", "orbit-3d"] },
       { name: "Anime.js", missions: ["orbit-3d"] },
-      { name: "Tailwind CSS", missions: ["citypulse", "wisdom-computers", "orbit-3d", "pg-project"] },
+      { name: "Tailwind CSS", missions: ["citypulse", "wisdom-computers", "orbit-3d"] },
     ],
   },
   {
@@ -872,7 +872,7 @@ export const LOADOUT_LAYERS: LoadoutLayer[] = [
     label: "SYSTEM DESIGN & DATA",
     items: [
       { name: "System Design", missions: ["citypulse", "shadow-6", "wisdom-computers"] },
-      { name: "Supabase", missions: ["citypulse", "wisdom-computers", "pg-project"] },
+      { name: "Supabase", missions: ["citypulse", "wisdom-computers"] },
       { name: "Zod Contracts", missions: ["citypulse"] },
       { name: "Base UI", missions: ["wisdom-computers"] },
       { name: "Leaflet Maps", missions: ["citypulse"] },
@@ -885,7 +885,7 @@ export const LOADOUT_LAYERS: LoadoutLayer[] = [
       { name: "faster-whisper", missions: ["shadow-6"] },
       { name: "Hinglish Speech NLP", missions: ["shadow-6"] },
       { name: "Cloudflare Pages / Workers", missions: ["wisdom-computers"] },
-      { name: "Vercel", missions: ["devscope-ai", "pg-project"] },
+      { name: "Vercel", missions: ["devscope-ai"] },
     ],
   },
 ];
@@ -992,7 +992,7 @@ export const FREELANCE_CONTRACTS: FreelanceContract[] = [
       "Interactive data visualization, Leaflet maps & real-time UI",
       "Automated linting, type-safety & verified release builds",
     ],
-    proof: "DevScope AI · CityPulse · PG Project",
+    proof: "DevScope AI · CityPulse",
     turnaround: "2–5 weeks",
   },
   {

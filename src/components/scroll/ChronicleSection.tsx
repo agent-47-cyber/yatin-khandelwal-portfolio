@@ -9,33 +9,6 @@ import { StrawKasaArtifact } from "@/components/scroll/TsushimaArtifacts";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MOMENTS_GALLERY = [
-  {
-    sceneId: "tsushima-05",
-    src: "/tsushima/gallery/tsushima-05.jpg",
-    tag: "AI SYSTEMS · SHADOW-6",
-    caption: "Offline Roman Hinglish speech pipeline on Windows",
-  },
-  {
-    sceneId: "tsushima-14",
-    src: "/tsushima/gallery/tsushima-14.jpg",
-    tag: "AMIHACKS PS-2 · CITYPULSE",
-    caption: "Outage-aware Jaipur civic map & 3-hour telemetry",
-  },
-  {
-    sceneId: "tsushima-04",
-    src: "/tsushima/gallery/tsushima-04.jpg",
-    tag: "CLOUDFLARE PAGES · WISDOM",
-    caption: "Production storefront & repair portal in Jaipur",
-  },
-  {
-    sceneId: "tsushima-25",
-    src: "/tsushima/gallery/tsushima-25.jpg",
-    tag: "CAREER AI · DEVSCOPE AI",
-    caption: "Resume, LinkedIn & GitHub project-gap analyzer",
-  },
-];
-
 export function ChronicleSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -110,25 +83,6 @@ export function ChronicleSection() {
             trigger: "[data-chronicle-milestones]",
             start: "top 95%",
             end: "top 54%",
-            scrub: 0.55,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        "[data-moment-tile]",
-        { y: 48, scale: 0.94, opacity: 0 },
-        {
-          y: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 0.55,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: "[data-moments-strip]",
-            start: "top 95%",
-            end: "top 58%",
             scrub: 0.55,
           },
         }
@@ -261,45 +215,6 @@ export function ChronicleSection() {
               </ul>
             </article>
           ))}
-        </div>
-
-        {/* Off the Page: Hackathons & Shipped Moments Strip */}
-        <div data-moments-strip className="mt-16 pt-10 border-t border-[#1A1614]/15">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
-            <h3 className="font-impact text-3xl uppercase text-[#1A1614]">
-              OFF THE PAGE · HACKATHONS &amp; BUILDS
-            </h3>
-            <span className="font-mono text-[10px] tracking-[0.18em] text-[#62584F] uppercase">
-              JAIPUR · AMIHACKS · CLOUDFLARE EDGE · OPEN SOURCE
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {MOMENTS_GALLERY.map((m) => (
-              <figure
-                key={m.sceneId}
-                data-moment-tile
-                className="group border border-[#1A1614]/18 bg-[#F8F2EA] p-2.5"
-              >
-                <div className="aspect-[4/3] overflow-hidden bg-[#110E0D]">
-                  <TsushimaMedia
-                    sceneId={m.sceneId}
-                    src={m.src}
-                    alt={m.caption}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <figcaption className="pt-3 pb-1 px-1 space-y-1">
-                  <span className="block font-mono text-[9px] tracking-[0.18em] text-[#B52328] uppercase">
-                    {m.tag}
-                  </span>
-                  <span className="block font-serif text-sm text-[#1A1614]">
-                    {m.caption}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
         </div>
       </div>
     </section>

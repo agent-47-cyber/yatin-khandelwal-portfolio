@@ -57,11 +57,11 @@ export function TsushimaPreloader({ onLockScroll }: TsushimaPreloaderProps) {
     if (topCurtainRef.current && botCurtainRef.current) {
       tl.to(
         topCurtainRef.current,
-        { yPercent: -100, duration: 0.65, ease: "power4.inOut" },
-        "-=0.12"
+        { yPercent: -100, duration: 0.45, ease: "power4.inOut" },
+        "-=0.08"
       ).to(
         botCurtainRef.current,
-        { yPercent: 100, duration: 0.65, ease: "power4.inOut" },
+        { yPercent: 100, duration: 0.45, ease: "power4.inOut" },
         "<"
       );
     } else {
@@ -92,13 +92,13 @@ export function TsushimaPreloader({ onLockScroll }: TsushimaPreloaderProps) {
       if (assetsReady) {
         counterProxy.completeHold();
       }
-    }, 1550);
+    }, 850);
 
     const maxCapTid = window.setTimeout(() => {
       assetsReady = true;
       minElapsed = true;
       counterProxy.completeHold();
-    }, 2600);
+    }, 1500);
 
     // Preload hero & cursor assets cleanly
     let loadedCount = 0;
@@ -122,8 +122,8 @@ export function TsushimaPreloader({ onLockScroll }: TsushimaPreloaderProps) {
     let finishStarted = false;
 
     const tween = gsap.to(state, {
-      val: 92,
-      duration: 1.45,
+      val: 94,
+      duration: 0.82,
       ease: "power2.out",
       onUpdate: () => {
         setProgress(Math.round(state.val));
