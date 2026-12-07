@@ -125,6 +125,11 @@ pub fn TalesSection() -> impl IntoView {
                                         />
                                     </div>
                                     <div
+                                        data-tale-blade-sweep
+                                        aria-hidden="true"
+                                        class="pointer-events-none absolute inset-y-0 left-0 w-16 -skew-x-12 bg-gradient-to-r from-transparent via-[#C98E27]/65 to-[#B52328]/75 blur-[1px] z-10"
+                                    />
+                                    <div
                                         aria-hidden="true"
                                         class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#110E0D]/55 via-transparent to-[#C98E27]/10 opacity-85 group-hover:opacity-25 transition-opacity duration-500"
                                     />
@@ -150,7 +155,7 @@ pub fn TalesSection() -> impl IntoView {
                                     </span>
 
                                     <div class="space-y-4">
-                                        <div class="flex items-center gap-3">
+                                        <div data-tale-num class="flex items-center gap-3">
                                             <span class="font-impact text-5xl leading-none text-[#B52328]">
                                                 {num}
                                             </span>
@@ -163,7 +168,7 @@ pub fn TalesSection() -> impl IntoView {
                                             </div>
                                         </div>
 
-                                        <div>
+                                        <div data-tale-title>
                                             <A href=format!("/missions/{}", mission.slug) attr:class="block">
                                                 <h3 class="font-impact text-4xl sm:text-5xl uppercase leading-[0.92] text-[#1A1614] group-hover:text-[#F8F2EA] transition-colors">
                                                     {mission.title}
@@ -174,20 +179,20 @@ pub fn TalesSection() -> impl IntoView {
                                             </p>
                                         </div>
 
-                                        <p class="font-serif text-base sm:text-lg leading-relaxed text-[#2D2722] group-hover:text-[#F8F2EA]/85 transition-colors">
+                                        <p data-tale-summary class="font-serif text-base sm:text-lg leading-relaxed text-[#2D2722] group-hover:text-[#F8F2EA]/85 transition-colors">
                                             {mission.summary}
                                         </p>
 
                                         <div class="flex flex-wrap gap-1.5">
                                             {mission.stack.iter().map(|tech| view! {
-                                                <span class="border border-[#1A1614]/20 group-hover:border-[#C98E27]/45 bg-white/35 group-hover:bg-white/5 px-2.5 py-0.5 font-mono text-[10px] uppercase text-[#1A1614] group-hover:text-[#F8F2EA] transition-colors">
+                                                <span data-tale-pill class="border border-[#1A1614]/20 group-hover:border-[#C98E27]/45 bg-white/35 group-hover:bg-white/5 px-2.5 py-0.5 font-mono text-[10px] uppercase text-[#1A1614] group-hover:text-[#F8F2EA] transition-colors">
                                                     {*tech}
                                                 </span>
                                             }).collect_view()}
                                         </div>
                                     </div>
 
-                                    <div class="pt-4 border-t border-[#1A1614]/15 group-hover:border-white/15 flex flex-wrap items-center gap-4">
+                                    <div data-tale-actions class="pt-4 border-t border-[#1A1614]/15 group-hover:border-white/15 flex flex-wrap items-center gap-4">
                                         <A
                                             href=format!("/missions/{}", mission.slug)
                                             attr:class="inline-flex items-center gap-2 bg-[#1A1614] group-hover:bg-[#B52328] text-[#F8F2EA] px-4 py-2.5 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors"

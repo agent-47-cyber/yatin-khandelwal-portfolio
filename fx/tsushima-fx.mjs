@@ -1002,55 +1002,54 @@ function initScrollAnimations(onHeroSceneChange) {
         .fromTo("[data-tales-rule]", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, "-=0.45");
     }
 
-    gsap.utils.toArray("[data-tale-spread]").forEach((spread, idx) => {
-      const reversed = idx % 2 === 1;
-      const frame = spread.querySelector("[data-tale-frame]");
+    gsap.utils.toArray("[data-tale-spread]").forEach((spread) => {
+      const slashReveal = spread.querySelector("[data-tale-slash-reveal]");
+      const bladeSweep = spread.querySelector("[data-tale-blade-sweep]");
       const num = spread.querySelector("[data-tale-num]");
       const title = spread.querySelector("[data-tale-title]");
       const summary = spread.querySelector("[data-tale-summary]");
       const pills = spread.querySelectorAll("[data-tale-pill]");
       const actions = spread.querySelector("[data-tale-actions]");
 
+      // Unified Left -> Right diagonal reveal on down-scroll, Right -> Left reverse rewind on up-scroll
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: spread, start: "top 95%", end: "top 46%", scrub: 0.55 },
+        scrollTrigger: { trigger: spread, start: "top 95%", end: "top 40%", scrub: 0.55 },
       });
-      const slashReveal = spread.querySelector("[data-tale-slash-reveal]");
       tl.fromTo(
         spread,
-        { y: 48, opacity: 0.2 },
-        { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" },
+        { x: -58, y: 24, opacity: 0.18 },
+        { x: 0, y: 0, opacity: 1, duration: 0.65, ease: "power3.out" },
         0
       );
       if (slashReveal) {
         tl.fromTo(
           slashReveal,
           {
-            clipPath: reversed
-              ? "polygon(100% 0, 100% 0, 100% 100%, 82% 100%)"
-              : "polygon(0 0, 18% 0, 0 100%, 0 100%)",
-            scale: 1.08,
+            clipPath: "polygon(0% 0%, 10% 0%, 0% 100%, 0% 100%)",
+            scale: 1.09,
           },
           {
-            clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+            clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
             scale: 1,
-            duration: 0.85,
-            ease: "power3.out",
+            duration: 0.9,
+            ease: "power2.out",
           },
           0
         );
       }
-      if (frame) {
+      if (bladeSweep) {
         tl.fromTo(
-          frame,
-          { clipPath: reversed ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)", scale: 0.94, y: 44, opacity: 0.3 },
-          { clipPath: "inset(0 0% 0 0%)", scale: 1, y: 0, opacity: 1, duration: 0.85, ease: "power3.out" }
+          bladeSweep,
+          { xPercent: -160, opacity: 0.95 },
+          { xPercent: 1450, opacity: 0, duration: 0.9, ease: "power2.out" },
+          0
         );
       }
-      if (num) tl.fromTo(num, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, "-=0.55");
-      if (title) tl.fromTo(title, { x: reversed ? -36 : 36, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, "-=0.35");
-      if (summary) tl.fromTo(summary, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, "-=0.3");
-      if (pills.length) tl.fromTo(pills, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.045, ease: "power2.out" }, "-=0.25");
-      if (actions) tl.fromTo(actions, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, "-=0.2");
+      if (num) tl.fromTo(num, { x: -42, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.12);
+      if (title) tl.fromTo(title, { x: -52, opacity: 0 }, { x: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, 0.22);
+      if (summary) tl.fromTo(summary, { x: -38, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.34);
+      if (pills.length) tl.fromTo(pills, { x: -26, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, stagger: 0.045, ease: "power2.out" }, 0.42);
+      if (actions) tl.fromTo(actions, { x: -32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.38, ease: "power2.out" }, 0.52);
     });
 
     gsap.utils.toArray("[data-tale-media]").forEach((media) => {
@@ -1080,10 +1079,19 @@ function initScrollAnimations(onHeroSceneChange) {
       });
     }
     if (document.querySelector("[data-side-tale]")) {
-      gsap.fromTo("[data-side-tale]", { y: 55, scale: 0.93, opacity: 0 }, {
-        y: 0, scale: 1, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power3.out",
-        scrollTrigger: { trigger: "[data-side-grid]", start: "top 95%", end: "top 55%", scrub: 0.55 },
-      });
+      gsap.fromTo(
+        "[data-side-tale]",
+        { clipPath: "polygon(0% 0%, 14% 0%, 0% 100%, 0% 100%)", x: -54, opacity: 0 },
+        {
+          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          x: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.14,
+          ease: "power3.out",
+          scrollTrigger: { trigger: "[data-side-grid]", start: "top 95%", end: "top 50%", scrub: 0.55 },
+        }
+      );
     }
 
     // Chapter 03: Stack Deck
@@ -1176,14 +1184,31 @@ function initScrollAnimations(onHeroSceneChange) {
         x: 0, y: 0, rotation: 0, opacity: 1, ease: "power2.out",
         scrollTrigger: { trigger: storyEl, start: "top 92%", end: "top 64%", scrub: 0.55 },
       });
-      gsap.fromTo("[data-chronicle-left]", { x: -46, opacity: 0 }, {
-        x: 0, opacity: 1, duration: 0.65, ease: "power3.out",
-        scrollTrigger: { trigger: "[data-chronicle-top]", start: "top 96%", end: "top 66%", scrub: 0.55 },
-      });
-      gsap.fromTo("[data-chronicle-right]", { x: 46, opacity: 0 }, {
-        x: 0, opacity: 1, duration: 0.65, ease: "power3.out",
-        scrollTrigger: { trigger: "[data-chronicle-top]", start: "top 96%", end: "top 66%", scrub: 0.55 },
-      });
+      gsap.fromTo(
+        "[data-chronicle-left]",
+        { clipPath: "polygon(0% 0%, 14% 0%, 0% 100%, 0% 100%)", x: -56, opacity: 0 },
+        {
+          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          x: 0,
+          opacity: 1,
+          duration: 0.65,
+          ease: "power3.out",
+          scrollTrigger: { trigger: "[data-chronicle-top]", start: "top 96%", end: "top 62%", scrub: 0.55 },
+        }
+      );
+      gsap.fromTo(
+        "[data-chronicle-right]",
+        { clipPath: "polygon(0% 0%, 14% 0%, 0% 100%, 0% 100%)", x: -56, opacity: 0 },
+        {
+          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          x: 0,
+          opacity: 1,
+          duration: 0.65,
+          delay: 0.08,
+          ease: "power3.out",
+          scrollTrigger: { trigger: "[data-chronicle-top]", start: "top 94%", end: "top 58%", scrub: 0.55 },
+        }
+      );
       if (document.querySelector("[data-chronicle-spine]")) {
         gsap.fromTo(
           "[data-chronicle-spine]",
@@ -1203,18 +1228,17 @@ function initScrollAnimations(onHeroSceneChange) {
       gsap.utils.toArray("[data-experience-row]").forEach((row) => {
         gsap.fromTo(
           row,
-          { x: -38, y: 24, scale: 0.96, opacity: 0 },
+          { clipPath: "polygon(0% 0%, 12% 0%, 0% 100%, 0% 100%)", x: -54, opacity: 0 },
           {
+            clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
             x: 0,
-            y: 0,
-            scale: 1,
             opacity: 1,
-            duration: 0.6,
+            duration: 0.65,
             ease: "power3.out",
             scrollTrigger: {
               trigger: row,
               start: "top 94%",
-              end: "top 64%",
+              end: "top 58%",
               scrub: 0.5,
             },
           }
@@ -1222,22 +1246,23 @@ function initScrollAnimations(onHeroSceneChange) {
       });
     }
 
-    // Chapter 05: Proof Seals / Bounty Receipts (bidirectional + stamp slam)
+    // Chapter 05: Proof Seals / Bounty Receipts (Left -> Right down-scroll, Right -> Left reverse)
     const receiptsEl = document.getElementById("receipts");
     if (receiptsEl) {
       gsap.fromTo(
         "[data-receipt-card]",
-        { y: 44, opacity: 0 },
+        { clipPath: "polygon(0% 0%, 12% 0%, 0% 100%, 0% 100%)", x: -50, opacity: 0 },
         {
-          y: 0,
+          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          x: 0,
           opacity: 1,
-          duration: 0.55,
+          duration: 0.6,
           stagger: 0.08,
           ease: "power3.out",
           scrollTrigger: {
             trigger: "[data-receipts-grid]",
             start: "top 94%",
-            end: "top 48%",
+            end: "top 44%",
             scrub: 0.5,
           },
         }
