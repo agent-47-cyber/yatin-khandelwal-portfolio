@@ -31,34 +31,47 @@ pub fn CinemaReelSection() -> impl IntoView {
     view! {
         <section
             id="reel"
-            aria-label="Full stack. No fluff. Real ship."
+            aria-label="Stance of the Ghost — Crafted in Rust, Forged for Speed, Shipped to Last"
             class="relative ink-surface py-20 sm:py-28 overflow-hidden border-t border-white/10"
         >
-            <div class="relative z-20 mx-auto max-w-7xl px-5 sm:px-8 mb-14 py-6 select-none overflow-hidden">
-                <div
-                    data-reel-eyes
-                    aria-hidden="true"
-                    class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-36 sm:h-52 overflow-hidden opacity-40"
-                >
-                    <img
-                        src="/tsushima/gallery/tsushima-23.jpg"
-                        alt=""
-                        class="h-full w-full object-cover object-center grayscale contrast-125"
-                    />
-                    <div class="absolute inset-0 bg-gradient-to-r from-[#110E0D] via-[#110E0D]/45 to-[#110E0D]" />
-                    <div class="absolute inset-0 bg-gradient-to-b from-[#110E0D] via-transparent to-[#110E0D]" />
+            <div class="relative z-20 mx-auto max-w-7xl px-5 sm:px-8 mb-16 select-none">
+                <div class="flex items-center justify-between gap-4 font-mono text-[10px] tracking-[0.24em] uppercase text-[#C98E27] mb-5">
+                    <span class="inline-flex items-center gap-2">
+                        <span class="font-jp text-sm text-[#B52328]">"鬼の型"</span>
+                        <span>"STANCE OF THE GHOST // FORWARD & REVERSE SCRUB"</span>
+                    </span>
+                    <span class="hidden sm:inline text-[#A89E91]">"DUEL HORIZON · 60 FPS"</span>
                 </div>
 
-                <div class="relative z-10 space-y-2">
-                    <p data-stmt-left class="font-impact text-5xl sm:text-8xl uppercase leading-[0.9] text-[#F8F2EA]">
-                        "FULL STACK."
-                    </p>
-                    <p data-stmt-right class="font-impact text-5xl sm:text-8xl uppercase leading-[0.9] text-outline-ivory text-right">
-                        "NO FLUFF."
-                    </p>
-                    <p data-stmt-left class="font-impact text-5xl sm:text-8xl uppercase leading-[0.9] text-[#B52328]">
-                        "REAL SHIP."
-                    </p>
+                <div
+                    data-ghost-slit
+                    class="relative overflow-hidden border-y border-[#C98E27]/40 bg-[#110E0D] py-10 sm:py-14 px-4 sm:px-8"
+                >
+                    <div
+                        data-reel-eyes
+                        aria-hidden="true"
+                        class="pointer-events-none absolute inset-0 overflow-hidden opacity-45"
+                    >
+                        <img
+                            src="/tsushima/gallery/tsushima-23.jpg"
+                            alt=""
+                            class="h-full w-full object-cover object-center grayscale-[20%] contrast-125"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#110E0D] via-[#B52328]/20 to-[#110E0D]" />
+                        <div class="absolute inset-0 bg-gradient-to-b from-[#110E0D]/85 via-transparent to-[#110E0D]/90" />
+                    </div>
+
+                    <div class="relative z-10 space-y-2">
+                        <p data-stmt-left class="font-impact text-4xl sm:text-7xl lg:text-8xl uppercase leading-[0.9] text-[#F8F2EA]">
+                            "CRAFTED IN RUST."
+                        </p>
+                        <p data-stmt-right class="font-impact text-4xl sm:text-7xl lg:text-8xl uppercase leading-[0.9] text-outline-ivory text-right">
+                            "FORGED FOR SPEED."
+                        </p>
+                        <p data-stmt-left class="font-impact text-4xl sm:text-7xl lg:text-8xl uppercase leading-[0.9] text-[#B52328]">
+                            "SHIPPED TO LAST."
+                        </p>
+                    </div>
                 </div>
             </div>
 

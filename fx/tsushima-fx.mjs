@@ -1014,6 +1014,31 @@ function initScrollAnimations(onHeroSceneChange) {
       const tl = gsap.timeline({
         scrollTrigger: { trigger: spread, start: "top 95%", end: "top 46%", scrub: 0.55 },
       });
+      const slashReveal = spread.querySelector("[data-tale-slash-reveal]");
+      tl.fromTo(
+        spread,
+        { y: 48, opacity: 0.2 },
+        { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" },
+        0
+      );
+      if (slashReveal) {
+        tl.fromTo(
+          slashReveal,
+          {
+            clipPath: reversed
+              ? "polygon(100% 0, 100% 0, 100% 100%, 82% 100%)"
+              : "polygon(0 0, 18% 0, 0 100%, 0 100%)",
+            scale: 1.08,
+          },
+          {
+            clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+            scale: 1,
+            duration: 0.85,
+            ease: "power3.out",
+          },
+          0
+        );
+      }
       if (frame) {
         tl.fromTo(
           frame,
@@ -1089,9 +1114,26 @@ function initScrollAnimations(onHeroSceneChange) {
       if (refs) tl.fromTo(refs, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, "-=0.2");
     });
 
-    // Cinema Reel
+    // Cinema Reel & Ghost Duel Aperture Slit (forward slice open, reverse re-sheathe)
     const reelSection = document.getElementById("reel");
     if (reelSection) {
+      if (document.querySelector("[data-ghost-slit]")) {
+        gsap.fromTo(
+          "[data-ghost-slit]",
+          { clipPath: "inset(34% 0% 34% 0%)", opacity: 0.55 },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            opacity: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "[data-ghost-slit]",
+              start: "top 92%",
+              end: "top 40%",
+              scrub: 0.55,
+            },
+          }
+        );
+      }
       if (document.querySelector("[data-reel-eyes]")) {
         gsap.fromTo(
           "[data-reel-eyes]",
@@ -1142,9 +1184,41 @@ function initScrollAnimations(onHeroSceneChange) {
         x: 0, opacity: 1, duration: 0.65, ease: "power3.out",
         scrollTrigger: { trigger: "[data-chronicle-top]", start: "top 96%", end: "top 66%", scrub: 0.55 },
       });
-      gsap.fromTo("[data-chronicle-milestone]", { y: 40, scale: 0.95, opacity: 0 }, {
-        y: 0, scale: 1, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power3.out",
-        scrollTrigger: { trigger: "[data-chronicle-milestones]", start: "top 96%", end: "top 68%", scrub: 0.5 },
+      if (document.querySelector("[data-chronicle-spine]")) {
+        gsap.fromTo(
+          "[data-chronicle-spine]",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "[data-chronicle-milestones]",
+              start: "top 88%",
+              end: "bottom 55%",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+      gsap.utils.toArray("[data-experience-row]").forEach((row) => {
+        gsap.fromTo(
+          row,
+          { x: -38, y: 24, scale: 0.96, opacity: 0 },
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: row,
+              start: "top 94%",
+              end: "top 64%",
+              scrub: 0.5,
+            },
+          }
+        );
       });
     }
 
@@ -1207,9 +1281,27 @@ function initScrollAnimations(onHeroSceneChange) {
       });
     }
 
-    // Chapter 07: Contact Footer
+    // Chapter 07: Contact Shrine & Rising Crimson Moon (bidirectional)
     const contactEl = document.getElementById("contact");
     if (contactEl) {
+      if (document.querySelector("[data-crimson-moon]")) {
+        gsap.fromTo(
+          "[data-crimson-moon]",
+          { y: 90, scale: 0.72, opacity: 0.2 },
+          {
+            y: -12,
+            scale: 1.08,
+            opacity: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: contactEl,
+              start: "top 95%",
+              end: "center 55%",
+              scrub: 0.65,
+            },
+          }
+        );
+      }
       gsap.fromTo("[data-contact-reveal]", { y: 36, opacity: 0 }, {
         y: 0, opacity: 1, duration: 0.65, stagger: 0.1, ease: "power3.out",
         scrollTrigger: { trigger: contactEl, start: "top 98%", end: "top 72%", scrub: 0.5 },

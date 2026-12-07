@@ -27,6 +27,12 @@ pub fn ContactColophon() -> impl IntoView {
             />
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#110E0D] via-[#110E0D]/85 to-[#110E0D]/75" />
 
+            <div
+                data-crimson-moon
+                aria-hidden="true"
+                class="crimson-moon-glow pointer-events-none absolute -top-24 right-4 sm:right-20 h-72 w-72 sm:h-96 sm:w-96 rounded-full z-10"
+            />
+
             <span
                 aria-hidden="true"
                 class="pointer-events-none select-none hidden md:block absolute top-8 right-10 font-impact text-[11rem] leading-none text-outline-watermark-light z-10"
@@ -37,17 +43,18 @@ pub fn ContactColophon() -> impl IntoView {
             <div class="relative z-20 mx-auto max-w-7xl">
                 <div
                     data-contact-reveal
-                    class="flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-[#B52328] uppercase mb-4"
+                    class="flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-[#C98E27] uppercase mb-4"
                 >
-                    <span class="font-jp text-base">"第七章"</span>
-                    <span>"CHAPTER 07 · CONTACT"</span>
+                    <span class="font-jp text-base text-[#B52328]">"第七章"</span>
+                    <span>"CHAPTER 07 · SHRINE DISPATCH"</span>
                 </div>
 
                 <h2
                     data-contact-reveal
                     class="font-impact text-5xl sm:text-8xl uppercase leading-[0.88] text-[#F8F2EA]"
                 >
-                    "NEXT CHAPTER: YOUR PROJECT."
+                    "SUMMON "
+                    <span class="text-[#B52328]">"THE NEXT BUILD."</span>
                 </h2>
 
                 <div data-contact-reveal class="mt-10 border-y border-white/15 py-10 space-y-6">

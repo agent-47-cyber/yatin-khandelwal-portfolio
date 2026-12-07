@@ -7,6 +7,14 @@ use crate::data::{MAIN_MISSIONS, SIDE_QUESTS};
 
 #[component]
 pub fn TalesSection() -> impl IntoView {
+    let (active_stance, set_active_stance) = signal("ALL");
+    let stances = &[
+        ("ALL", "ALL TALES"),
+        ("LOCAL AI", "GHOST AI"),
+        ("SYSTEMS", "CIVIC SYSTEMS"),
+        ("EDGE WEB", "EDGE COMMERCE"),
+    ];
+
     view! {
         <section
             id="work"
@@ -15,7 +23,7 @@ pub fn TalesSection() -> impl IntoView {
             <div class="relative z-20 mx-auto max-w-7xl">
                 <div
                     data-tales-header
-                    class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-16 relative"
+                    class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-10 relative"
                 >
                     <div>
                         <div
@@ -23,14 +31,14 @@ pub fn TalesSection() -> impl IntoView {
                             class="flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-[#B52328] uppercase mb-3"
                         >
                             <span class="font-jp text-base">"第二章"</span>
-                            <span>"CHAPTER 02 · SELECTED TALES"</span>
+                            <span>"CHAPTER 02 · SHINOBI DOSSIERS"</span>
                         </div>
                         <div class="overflow-hidden">
                             <h2
                                 data-tales-title
                                 class="font-impact text-5xl sm:text-7xl uppercase leading-[0.9] text-[#1A1614]"
                             >
-                                "SHIPPED IN PRODUCTION"
+                                "TALES FORGED IN PRODUCTION"
                             </h2>
                         </div>
                     </div>
@@ -40,7 +48,7 @@ pub fn TalesSection() -> impl IntoView {
                             <MakimonoScrollArtifact />
                         </div>
                         <p class="font-serif italic text-lg sm:text-xl text-[#62584F]">
-                            "Four flagship builds across local AI, civic telemetry, developer intelligence, and Cloudflare edge commerce."
+                            "Filter by engineering stance or unroll any scroll to inspect live architecture and real product captures."
                         </p>
                     </div>
 
@@ -50,103 +58,164 @@ pub fn TalesSection() -> impl IntoView {
                     />
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-4">
+                <div class="mb-12 flex flex-wrap items-center gap-2.5">
+                    {stances.iter().map(|(key, label)| {
+                        let k = *key;
+                        let is_selected = move || active_stance.get() == k;
+                        view! {
+                            <button
+                                type="button"
+                                on:click=move |_| set_active_stance.set(k)
+                                class=move || format!(
+                                    "inline-flex items-center gap-2 px-4 py-2 font-mono text-[10px] tracking-[0.2em] uppercase border transition-all cursor-pointer {}",
+                                    if is_selected() {
+                                        "bg-[#110E0D] text-[#F8F2EA] border-[#C98E27] shadow-md"
+                                    } else {
+                                        "bg-[#EFE6D8]/70 text-[#1A1614]/80 border-[#1A1614]/20 hover:border-[#B52328] hover:text-[#B52328]"
+                                    }
+                                )
+                            >
+                                <span class=move || format!(
+                                    "h-1.5 w-1.5 rotate-45 {}",
+                                    if is_selected() { "bg-[#B52328]" } else { "bg-[#1A1614]/35" }
+                                ) />
+                                <span>{*label}</span>
+                            </button>
+                        }
+                    }).collect_view()}
+                </div>
+
+                <div class="space-y-12 sm:space-y-16">
                     {MAIN_MISSIONS.iter().enumerate().map(|(idx, mission)| {
+                        let reversed = idx % 2 == 1;
                         let num = format!("{:02}", idx + 1);
-                        let panel_clip = if idx % 2 == 0 {
-                            "manga-panel-left"
-                        } else {
-                            "manga-panel-right"
-                        };
-                        let stack_line = mission.stack.join(" · ");
+                        let frame_order = if reversed { "lg:order-2" } else { "" };
+                        let text_order = if reversed { "lg:order-1" } else { "" };
+                        let group = mission.stance_group;
 
                         view! {
                             <article
                                 data-tale-spread
                                 data-tale-card
-                                class=format!(
-                                    "group {panel_clip} relative flex flex-col justify-between border-2 border-[#1A1614]/85 bg-[#EFE6D8] text-[#1A1614] overflow-hidden transition-all duration-300 hover:bg-[#110E0D] hover:text-[#F8F2EA] hover:border-[#B52328] hover:shadow-2xl"
-                                )
+                                class=move || {
+                                    let hidden = active_stance.get() != "ALL" && active_stance.get() != group;
+                                    format!(
+                                        "group shinobi-dossier relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch border border-[#1A1614]/22 bg-[#EFE6D8]/80 p-4 sm:p-6 transition-all duration-300 hover:bg-[#110E0D] hover:border-[#C98E27] hover:shadow-2xl {}",
+                                        if hidden { "hidden" } else { "" }
+                                    )
+                                }
                             >
+                                <span aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#C98E27] transition-all duration-300 group-hover:h-7 group-hover:w-7 group-hover:border-[#B52328]" />
+                                <span aria-hidden="true" class="pointer-events-none absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-[#C98E27] transition-all duration-300 group-hover:h-7 group-hover:w-7 group-hover:border-[#B52328]" />
+                                <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#C98E27] transition-all duration-300 group-hover:h-7 group-hover:w-7 group-hover:border-[#B52328]" />
+                                <span aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[#C98E27] transition-all duration-300 group-hover:h-7 group-hover:w-7 group-hover:border-[#B52328]" />
+
                                 <A
                                     href=format!("/missions/{}", mission.slug)
-                                    attr:class="block relative overflow-hidden border-b-2 border-[#1A1614]/85 group-hover:border-white/20 bg-[#110E0D] aspect-[16/10]"
+                                    attr:class=format!(
+                                        "lg:col-span-7 relative overflow-hidden border border-[#1A1614]/30 group-hover:border-[#C98E27]/60 bg-[#110E0D] aspect-[16/10] block {frame_order}"
+                                    )
                                 >
-                                    <img
-                                        src=mission.image
-                                        alt=format!("{} — live interface preview", mission.title)
-                                        data-tale-media
-                                        class="h-full w-full object-cover object-top grayscale-[18%] contrast-105 transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.03]"
-                                    />
+                                    <div data-tale-slash-reveal class="h-full w-full overflow-hidden">
+                                        <img
+                                            src=mission.image
+                                            alt=format!("{} — live interface preview", mission.title)
+                                            data-tale-media
+                                            class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                                        />
+                                    </div>
                                     <div
                                         aria-hidden="true"
-                                        class="halftone-sheen pointer-events-none absolute inset-0 opacity-35 transition-opacity duration-300 group-hover:opacity-0"
+                                        class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#110E0D]/55 via-transparent to-[#C98E27]/10 opacity-85 group-hover:opacity-25 transition-opacity duration-500"
                                     />
-                                    <div class="absolute bottom-0 left-0 bg-[#110E0D] text-[#F8F2EA] px-3.5 py-1.5 font-impact text-2xl leading-none tracking-wide border-t-2 border-r-2 border-[#1A1614]/85 group-hover:bg-[#B52328] transition-colors">
-                                        {num}
+                                    <div class="absolute top-3.5 left-3.5 flex items-center gap-2 z-10">
+                                        <span class="shinobi-wax-seal flex h-8 w-8 items-center justify-center rounded-full font-jp text-xs font-bold text-[#F8F2EA]">
+                                            {mission.kanji_seal}
+                                        </span>
+                                        <span class="bg-[#110E0D]/88 border border-[#C98E27]/45 text-[#F8F2EA] px-2.5 py-1 font-mono text-[9px] tracking-[0.2em] uppercase">
+                                            {format!("{} · {}", mission.tale_code, mission.status)}
+                                        </span>
                                     </div>
-                                    <span class="absolute top-3 right-3 bg-[#110E0D]/85 text-[#F8F2EA] px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] uppercase border border-white/15">
-                                        {mission.status}
+                                    <span class="absolute bottom-3.5 right-3.5 bg-[#110E0D]/90 border border-[#B52328] text-[#F8F2EA] px-3 py-1 font-mono text-[9px] tracking-[0.2em] uppercase translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                        "UNROLL DOSSIER ↗"
                                     </span>
                                 </A>
 
-                                <div class="flex-1 flex flex-col justify-between p-5 sm:p-7 space-y-5">
-                                    <div class="space-y-3">
-                                        <div class="flex items-center justify-between gap-3">
-                                            <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#62584F] group-hover:text-[#A89E91] transition-colors">
-                                                {mission.role}
+                                <div class=format!("lg:col-span-5 relative flex flex-col justify-between py-1 pr-0 sm:pr-7 space-y-5 {text_order}")>
+                                    <span
+                                        aria-hidden="true"
+                                        class="hidden sm:block tategaki pointer-events-none select-none absolute top-1 right-0 font-jp text-xs tracking-[0.3em] text-[#B52328]/55 group-hover:text-[#C98E27]/80 transition-colors"
+                                    >
+                                        {mission.kanji_spine}
+                                    </span>
+
+                                    <div class="space-y-4">
+                                        <div class="flex items-center gap-3">
+                                            <span class="font-impact text-5xl leading-none text-[#B52328]">
+                                                {num}
                                             </span>
-                                            <span class="seal-crimson px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.16em] uppercase shrink-0">
-                                                {mission.badge}
-                                            </span>
+                                            <div class="h-8 w-[1px] bg-[#1A1614]/20 group-hover:bg-white/20" />
+                                            <div class="font-mono text-[10px] tracking-[0.18em] uppercase">
+                                                <span class="block text-[#C98E27] font-semibold">{mission.badge}</span>
+                                                <span class="block text-[#62584F] group-hover:text-[#A89E91] transition-colors">
+                                                    {format!("{} · {}", mission.role, mission.year)}
+                                                </span>
+                                            </div>
                                         </div>
 
-                                        <A
-                                            href=format!("/missions/{}", mission.slug)
-                                            attr:class="block"
-                                        >
-                                            <h3 class="font-impact text-4xl sm:text-5xl uppercase leading-[0.92] text-[#1A1614] group-hover:text-[#F8F2EA] transition-colors">
-                                                {mission.title}
-                                            </h3>
-                                        </A>
+                                        <div>
+                                            <A href=format!("/missions/{}", mission.slug) attr:class="block">
+                                                <h3 class="font-impact text-4xl sm:text-5xl uppercase leading-[0.92] text-[#1A1614] group-hover:text-[#F8F2EA] transition-colors">
+                                                    {mission.title}
+                                                </h3>
+                                            </A>
+                                            <p class="mt-2 font-serif italic text-lg text-[#62584F] group-hover:text-[#C98E27] transition-colors">
+                                                {mission.subtitle}
+                                            </p>
+                                        </div>
 
                                         <p class="font-serif text-base sm:text-lg leading-relaxed text-[#2D2722] group-hover:text-[#F8F2EA]/85 transition-colors">
                                             {mission.summary}
                                         </p>
+
+                                        <div class="flex flex-wrap gap-1.5">
+                                            {mission.stack.iter().map(|tech| view! {
+                                                <span class="border border-[#1A1614]/20 group-hover:border-[#C98E27]/45 bg-white/35 group-hover:bg-white/5 px-2.5 py-0.5 font-mono text-[10px] uppercase text-[#1A1614] group-hover:text-[#F8F2EA] transition-colors">
+                                                    {*tech}
+                                                </span>
+                                            }).collect_view()}
+                                        </div>
                                     </div>
 
-                                    <div class="pt-4 border-t border-[#1A1614]/20 group-hover:border-white/15 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] tracking-[0.16em] uppercase transition-colors">
-                                        <span class="text-[#62584F] group-hover:text-[#A89E91] truncate max-w-[62%]">
-                                            {stack_line}
-                                        </span>
+                                    <div class="pt-4 border-t border-[#1A1614]/15 group-hover:border-white/15 flex flex-wrap items-center gap-4">
+                                        <A
+                                            href=format!("/missions/{}", mission.slug)
+                                            attr:class="inline-flex items-center gap-2 bg-[#1A1614] group-hover:bg-[#B52328] text-[#F8F2EA] px-4 py-2.5 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors"
+                                        >
+                                            <span>"UNROLL CASE STUDY"</span>
+                                            <span>"→"</span>
+                                        </A>
 
-                                        <div class="flex items-center gap-3 shrink-0">
-                                            {mission.live_url.map(|url| view! {
-                                                <a
-                                                    href=url
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    class="text-[#B52328] group-hover:text-[#C98E27] font-semibold hover:underline"
-                                                >
-                                                    "LIVE ↗"
-                                                </a>
-                                            })}
+                                        <a
+                                            href=mission.github_url
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#1A1614] group-hover:text-[#F8F2EA] hover:text-[#B52328] transition-colors"
+                                        >
+                                            <GitHubMark class="h-3.5 w-3.5" />
+                                            <span>"GITHUB ↗"</span>
+                                        </a>
+
+                                        {mission.live_url.map(|url| view! {
                                             <a
-                                                href=mission.github_url
+                                                href=url
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                class="inline-flex items-center gap-1 text-[#1A1614]/80 group-hover:text-[#F8F2EA]/80 hover:text-[#B52328]"
+                                                class="inline-flex items-center gap-1 font-mono text-[11px] uppercase font-semibold text-[#B52328] group-hover:text-[#C98E27] hover:underline transition-colors"
                                             >
-                                                <GitHubMark class="h-3 w-3" />
-                                                <span>"CODE"</span>
+                                                <span>"LIVE ↗"</span>
                                             </a>
-                                            <A
-                                                href=format!("/missions/{}", mission.slug)
-                                                attr:class="font-semibold text-[#1A1614] group-hover:text-[#F8F2EA] hover:text-[#B52328]"
-                                            >
-                                                "READ →"
-                                            </A>
-                                        </div>
+                                        })}
                                     </div>
                                 </div>
                             </article>

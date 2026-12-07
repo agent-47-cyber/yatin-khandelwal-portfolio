@@ -2,7 +2,7 @@ use leptos::prelude::*;
 use leptos_router::components::A;
 use leptos_router::hooks::use_params_map;
 use crate::components::artifacts::GitHubMark;
-use crate::data::MAIN_MISSIONS;
+use crate::data::{MAIN_MISSIONS, SITE_CONFIG};
 
 #[component]
 pub fn MissionDetailPage() -> impl IntoView {
@@ -43,9 +43,14 @@ pub fn MissionDetailPage() -> impl IntoView {
                                         href="/#work"
                                         attr:class="inline-flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.16em] text-[#1A1614] hover:text-[#B52328] uppercase shrink-0"
                                     >
-                                        <span class="relative flex h-7 w-7 items-center justify-center bg-[#110E0D] overflow-hidden">
-                                            <span class="font-impact text-[14px] leading-none tracking-wider text-[#F8F2EA] pb-0.5">"YK"</span>
-                                            <span aria-hidden="true" class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#B52328]" />
+                                        <span class="relative flex h-8 w-8 items-center justify-center">
+                                            <svg viewBox="0 0 64 64" class="h-8 w-8" aria-hidden="true">
+                                                <polygon points="18,3 46,3 61,18 61,46 46,61 18,61 3,46 3,18" fill="#110E0D" stroke="#C98E27" stroke-width="2.4" />
+                                                <path d="M10,51 L54,13" stroke="#B52328" stroke-width="2.4" stroke-linecap="round" />
+                                            </svg>
+                                            <span class="absolute inset-0 flex items-center justify-center font-serif font-bold text-[11px] text-[#F8F2EA]">
+                                                {SITE_CONFIG.initials}
+                                            </span>
                                         </span>
                                         <span>"← ALL WORK"</span>
                                     </A>

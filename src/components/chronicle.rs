@@ -20,10 +20,10 @@ pub fn ChronicleSection() -> impl IntoView {
                     <div>
                         <div class="flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-[#B52328] uppercase mb-3">
                             <span class="font-jp text-base">"第四章"</span>
-                            <span>"CHAPTER 04 · THE CHRONICLE"</span>
+                            <span>"CHAPTER 04 · PATH OF THE SHINOBI"</span>
                         </div>
                         <h2 class="font-impact text-5xl sm:text-7xl uppercase leading-[0.9] text-[#1A1614]">
-                            "THE AUTHOR & PATH"
+                            "ORIGIN & BATTLEFIELD LEDGER"
                         </h2>
                     </div>
                     <div class="flex items-center gap-5">
@@ -36,28 +36,33 @@ pub fn ChronicleSection() -> impl IntoView {
                     </div>
                 </div>
 
-                <div data-chronicle-top class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-6">
+                <div data-chronicle-top class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
                     <article
                         data-chronicle-left
-                        class="md:col-span-5 border border-[#1A1614]/18 bg-[#EFE6D8]/65 p-7 flex flex-col justify-between"
+                        class="md:col-span-5 relative border border-[#1A1614]/22 bg-[#EFE6D8]/80 p-7 flex flex-col justify-between"
                     >
+                        <span aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#C98E27]" />
+                        <span aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[#C98E27]" />
                         <div>
-                            <span class="font-impact text-5xl text-[#B52328] leading-none">"1"</span>
-                            <h3 class="mt-3 font-impact text-3xl uppercase text-[#1A1614]">"JAIPUR"</h3>
+                            <div class="flex items-center gap-3">
+                                <span class="shinobi-wax-seal flex h-9 w-9 items-center justify-center rounded-full font-jp text-xs font-bold text-[#F8F2EA]">"郷"</span>
+                                <span class="font-mono text-[10px] tracking-[0.2em] text-[#B52328] uppercase">"ORIGIN · JAIPUR"</span>
+                            </div>
+                            <h3 class="mt-4 font-impact text-3xl uppercase text-[#1A1614]">"SKIT JAIPUR · CLASS OF 2028"</h3>
                             <p class="mt-3 font-serif text-lg leading-relaxed text-[#2D2722]">
-                                "I study Computer Science & Engineering at "
+                                "Studying Computer Science & Engineering at "
                                 <strong>"SKIT Jaipur"</strong>
-                                " (Class of 2028) — pairing core C++, Rust, algorithms, and DevOps fundamentals directly with shipping real software."
+                                " — pairing core C++, Rust, algorithms, and DevOps fundamentals directly with shipping production software."
                             </p>
                         </div>
-                        <p class="mt-6 font-mono text-[10px] tracking-[0.18em] text-[#62584F] uppercase">
-                            "SKIT JAIPUR · B.TECH CSE 2024–2028"
+                        <p class="mt-6 pt-3 border-t border-[#1A1614]/12 font-mono text-[10px] tracking-[0.18em] text-[#62584F] uppercase">
+                            "B.TECH CSE · 2024 — 2028"
                         </p>
                     </article>
 
                     <article
                         data-chronicle-right
-                        class="md:col-span-7 bg-[#110E0D] text-[#F8F2EA] p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden"
+                        class="md:col-span-7 bg-[#110E0D] text-[#F8F2EA] border border-[#C98E27]/40 p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden"
                     >
                         <img
                             src="/tsushima/gallery/tsushima-17.jpg"
@@ -65,54 +70,68 @@ pub fn ChronicleSection() -> impl IntoView {
                             class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-22"
                         />
                         <div class="relative z-10">
-                            <span class="font-mono text-xs tracking-[0.2em] text-[#B52328] uppercase">
-                                "2 · CODE PHILOSOPHY"
+                            <span class="font-mono text-[10px] tracking-[0.22em] text-[#C98E27] uppercase">
+                                "SHINOBI CREED // DISCIPLINED CRAFT"
                             </span>
                             <blockquote class="mt-5 font-serif italic text-2xl sm:text-4xl leading-snug text-[#F8F2EA]">
                                 "“Build software the way great studios craft worlds: disciplined architecture underneath, tactile motion on the surface.”"
                             </blockquote>
                         </div>
-                        <p class="relative z-10 mt-6 font-mono text-xs text-[#A89E91] uppercase tracking-[0.16em]">
+                        <p class="relative z-10 mt-6 pt-3 border-t border-white/12 font-mono text-[10px] text-[#A89E91] uppercase tracking-[0.18em]">
                             "TRANSPARENT TELEMETRY · LOCAL-FIRST WHERE IT MATTERS"
                         </p>
                     </article>
                 </div>
 
-                <div data-chronicle-milestones class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <div data-chronicle-milestones class="relative pl-6 sm:pl-10 space-y-6">
+                    <div aria-hidden="true" class="absolute top-0 bottom-0 left-2 sm:left-3.5 w-[2px] bg-[#1A1614]/15">
+                        <div
+                            data-chronicle-spine
+                            class="h-full w-full origin-top bg-gradient-to-b from-[#B52328] via-[#C98E27] to-[#B52328]"
+                        />
+                    </div>
+
                     {QUEST_LOG.iter().enumerate().map(|(idx, entry)| view! {
                         <article
-                            data-chronicle-milestone
-                            class="md:col-span-4 border border-[#1A1614]/18 bg-[#F8F2EA] p-6 flex flex-col justify-between space-y-4"
+                            data-experience-row
+                            class="relative border border-[#1A1614]/20 bg-[#F8F2EA] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:border-[#B52328] transition-colors"
                         >
-                            <div>
-                                <div class="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] uppercase mb-3">
-                                    <span class="seal-crimson px-2 py-0.5 font-semibold inline-flex items-center gap-1.5">
+                            <span
+                                aria-hidden="true"
+                                class="absolute -left-[22px] sm:-left-[33px] top-7 h-3.5 w-3.5 rotate-45 bg-[#B52328] border-2 border-[#F8F2EA]"
+                            />
+
+                            <div class="lg:col-span-4 space-y-2">
+                                <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.18em] uppercase">
+                                    <span class="seal-crimson px-2.5 py-0.5 font-semibold inline-flex items-center gap-1.5">
                                         {(idx == 0).then(|| view! {
                                             <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                                         })}
-                                        <span>{format!("{} · {}", idx + 3, entry.tag)}</span>
+                                        <span>{entry.tag}</span>
                                     </span>
-                                    <span class="text-[#62584F]">{entry.period}</span>
+                                    <span class="text-[#62584F] font-semibold">{entry.period}</span>
                                 </div>
-                                <h3 class="font-impact text-2xl uppercase text-[#1A1614] leading-tight">
-                                    {entry.role}
-                                </h3>
-                                <p class="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#62584F] uppercase">
+                                <p class="font-mono text-[10px] tracking-[0.16em] text-[#C98E27] uppercase font-semibold pt-1">
                                     {entry.place}
-                                </p>
-                                <p class="mt-3 font-serif text-base text-[#2D2722] leading-relaxed">
-                                    {entry.summary}
                                 </p>
                             </div>
 
-                            <ul class="border-t border-[#1A1614]/12 pt-3 space-y-1.5 text-xs text-[#62584F]">
-                                {entry.deliverables.iter().map(|d| view! {
-                                    <li class="flex items-start gap-2">
-                                        <span class="text-[#B52328] font-bold">"·"</span>
-                                        <span>{*d}</span>
-                                    </li>
-                                }).collect_view()}
-                            </ul>
+                            <div class="lg:col-span-8 space-y-3">
+                                <h3 class="font-impact text-3xl sm:text-4xl uppercase text-[#1A1614] leading-[0.95]">
+                                    {entry.role}
+                                </h3>
+                                <p class="font-serif text-base sm:text-lg text-[#2D2722] leading-relaxed">
+                                    {entry.summary}
+                                </p>
+                                <ul class="border-t border-[#1A1614]/12 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#62584F]">
+                                    {entry.deliverables.iter().map(|d| view! {
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-[#B52328] font-bold">"◆"</span>
+                                            <span>{*d}</span>
+                                        </li>
+                                    }).collect_view()}
+                                </ul>
+                            </div>
                         </article>
                     }).collect_view()}
                 </div>
