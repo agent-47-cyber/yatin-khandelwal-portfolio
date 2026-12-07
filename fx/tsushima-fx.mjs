@@ -207,38 +207,28 @@ function initCursorAndSlashes() {
     );
   };
 
-  const onPointerDown = (e) => {
-    const now = performance.now();
-    combo = now - lastClickMs < 680 ? Math.min(combo + 1, 6) : 1;
-    lastClickMs = now;
-    pos.swing = 1;
-
-    const angle =
-      SLASH_ANGLES[(combo - 1) % SLASH_ANGLES.length] +
-      (Math.random() - 0.5) * 0.12;
-    const length = 210 + combo * 26;
-
+  const spawnCut = (cx, cy, angle, length, sparkCount) => {
     slashes.push({
-      x: e.clientX,
-      y: e.clientY,
+      x: cx,
+      y: cy,
       angle,
       length,
       flash: 1,
       scarLife: 1,
     });
-    if (slashes.length > 10) slashes.shift();
+    if (slashes.length > 16) slashes.shift();
 
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
 
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < sparkCount; i++) {
       const offset = (Math.random() - 0.5) * length * 0.65;
       const speed = 2.4 + Math.random() * 6.5;
       const scatterAngle = angle + (Math.random() - 0.5) * 1.4;
-      const kind = i < 7 ? "spark" : i < 11 ? "drop" : "petal";
+      const kind = i < Math.ceil(sparkCount * 0.5) ? "spark" : i < Math.ceil(sparkCount * 0.8) ? "drop" : "petal";
       particles.push({
-        x: e.clientX + cos * offset,
-        y: e.clientY + sin * offset,
+        x: cx + cos * offset,
+        y: cy + sin * offset,
         vx: Math.cos(scatterAngle) * speed * (i % 2 === 0 ? 1 : -1),
         vy: Math.sin(scatterAngle) * speed * (i % 2 === 0 ? 1 : -1) - 0.8,
         size: kind === "petal" ? 5.5 + Math.random() * 4 : 2 + Math.random() * 3,
@@ -248,6 +238,27 @@ function initCursorAndSlashes() {
         kind,
       });
     }
+  };
+
+  const onPointerDown = (e) => {
+    const now = performance.now();
+    combo = now - lastClickMs < 680 ? Math.min(combo + 1, 6) : 1;
+    lastClickMs = now;
+    pos.swing = 1;
+
+    const baseCut = 0.62 + (Math.random() - 0.5) * 0.12;
+    const firstAngle = combo % 2 === 1 ? -baseCut : baseCut;
+    const secondAngle = -firstAngle + (Math.random() - 0.5) * 0.1;
+    const length = 215 + combo * 24;
+    const cx = e.clientX;
+    const cy = e.clientY;
+
+    // Cross-cut (X-slash): primary diagonal cut followed immediately by intersecting return cut
+    spawnCut(cx, cy, firstAngle, length, 10);
+    window.setTimeout(() => {
+      pos.swing = 0.85;
+      spawnCut(cx, cy, secondAngle, length * 0.96, 10);
+    }, 55);
   };
 
   const onPointerLeave = () => {
@@ -1203,32 +1214,13 @@ function initScrollAnimations(onHeroSceneChange) {
       });
     }
 
-    // Chapter 07: Contact Footer & Vol. 01 3D Book
+    // Chapter 07: Contact Footer
     const contactEl = document.getElementById("contact");
     if (contactEl) {
       gsap.fromTo("[data-contact-reveal]", { y: 36, opacity: 0 }, {
         y: 0, opacity: 1, duration: 0.65, stagger: 0.1, ease: "power3.out",
         scrollTrigger: { trigger: contactEl, start: "top 98%", end: "top 72%", scrub: 0.5 },
       });
-      if (document.querySelector("[data-vol-book]")) {
-        gsap.fromTo(
-          "[data-vol-book]",
-          { rotateY: -30, y: 36, opacity: 0 },
-          {
-            rotateY: -14,
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: "[data-vol-book]",
-              start: "top 96%",
-              end: "top 68%",
-              scrub: 0.5,
-            },
-          }
-        );
-      }
     }
   });
 

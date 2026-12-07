@@ -122,67 +122,31 @@ pub fn ContactColophon() -> impl IntoView {
 
                 <div
                     data-contact-reveal
-                    class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center font-mono text-[11px] tracking-[0.16em] uppercase text-[#A89E91]"
+                    class="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 font-mono text-[11px] tracking-[0.16em] uppercase text-[#A89E91]"
                 >
-                    <div class="lg:col-span-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                        <div class="flex items-center gap-4">
-                            <SmokeBombHankoArtifact />
-                            <div class="space-y-1">
-                                <p class="text-[#F8F2EA]">
-                                    <span class="font-jp text-[#B52328] mr-2">"完"</span>
-                                    {format!("END OF VOLUME 01 · {}", SITE_CONFIG.name)}
-                                </p>
-                                <p>
-                                    {format!(
-                                        "{} · {} · Forged in Rust + WebAssembly (Leptos), GSAP, Lenis & Three.js",
-                                        SITE_CONFIG.education, SITE_CONFIG.location
-                                    )}
-                                </p>
-                            </div>
-                        </div>
-
-                        <button
-                            type="button"
-                            on:click=move |_| scroll_to_selector("#opening")
-                            class="inline-flex items-center gap-2 border border-white/25 px-4 py-2.5 text-[#F8F2EA] hover:border-[#B52328] hover:text-[#B52328] transition-colors cursor-pointer self-start sm:self-auto shrink-0"
-                        >
-                            <span>"READ IT AGAIN ↑"</span>
-                        </button>
-                    </div>
-
-                    <div class="lg:col-span-4 flex justify-start lg:justify-end">
-                        <div class="vol-book-wrap">
-                            <div
-                                data-vol-book
-                                style="transform: rotateY(-14deg);"
-                                class="vol-book relative w-52 h-64 bg-[#191413] border border-white/20 shadow-2xl overflow-hidden flex"
-                            >
-                                <div class="w-4 h-full bg-[#B52328] border-r border-black/40 flex flex-col items-center justify-between py-3 shrink-0">
-                                    <span class="font-jp text-[10px] text-[#F8F2EA] font-bold">"鬼"</span>
-                                    <span class="font-mono text-[8px] text-[#F8F2EA]/85 rotate-90 origin-center whitespace-nowrap">"VOL. 01"</span>
-                                </div>
-                                <div class="relative flex-1 flex flex-col justify-between p-4">
-                                    <img
-                                        src="/tsushima/gallery/tsushima-06.jpg"
-                                        alt="Tsushima Monograph Volume 01 Cover"
-                                        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
-                                    />
-                                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#110E0D] via-[#110E0D]/35 to-[#110E0D]/75" />
-                                    <div class="relative z-10 flex items-center justify-between text-[9px] text-[#C98E27]">
-                                        <span>"AGENT-47"</span>
-                                        <span>"RUST WASM"</span>
-                                    </div>
-                                    <div class="relative z-10 space-y-1">
-                                        <p class="font-impact text-2xl leading-[0.9] text-[#F8F2EA]">"YATIN"</p>
-                                        <p class="font-impact text-xl leading-[0.9] text-[#B52328]">"KHANDELWAL"</p>
-                                        <p class="font-serif italic text-[11px] text-[#F8F2EA]/80 normal-case tracking-normal pt-1">
-                                            "Ghost of Tsushima · Vol. 01"
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="flex items-center gap-4">
+                        <SmokeBombHankoArtifact />
+                        <div class="space-y-1">
+                            <p class="text-[#F8F2EA]">
+                                <span class="font-jp text-[#B52328] mr-2">"完"</span>
+                                {format!("END OF VOLUME 01 · {}", SITE_CONFIG.name)}
+                            </p>
+                            <p>
+                                {format!(
+                                    "{} · {} · Forged in Rust + WebAssembly (Leptos), GSAP, Lenis & Three.js",
+                                    SITE_CONFIG.education, SITE_CONFIG.location
+                                )}
+                            </p>
                         </div>
                     </div>
+
+                    <button
+                        type="button"
+                        on:click=move |_| scroll_to_selector("#opening")
+                        class="inline-flex items-center gap-2 border border-white/25 px-4 py-2.5 text-[#F8F2EA] hover:border-[#B52328] hover:text-[#B52328] transition-colors cursor-pointer self-start sm:self-auto shrink-0"
+                    >
+                        <span>"READ IT AGAIN ↑"</span>
+                    </button>
                 </div>
             </div>
         </footer>
