@@ -41,8 +41,9 @@ pub fn TsushimaTopBar(scroll_progress: ReadSignal<f64>) -> impl IntoView {
                     on:click=move |_| go("#opening")
                     class="inline-flex items-center gap-2.5 cursor-pointer group shrink-0"
                 >
-                    <span class="seal-crimson flex h-7 w-7 items-center justify-center font-jp text-xs font-semibold transition-transform group-hover:scale-105">
-                        "鬼"
+                    <span class="relative flex h-7 w-7 items-center justify-center bg-[#110E0D] border border-white/25 overflow-hidden transition-transform group-hover:scale-105">
+                        <span class="font-impact text-[15px] leading-none tracking-wider text-[#F8F2EA] pb-0.5">"YK"</span>
+                        <span aria-hidden="true" class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#B52328]" />
                     </span>
                     <span class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#F8F2EA]">
                         {format!("{} {}", SITE_CONFIG.first_name, SITE_CONFIG.last_name)}

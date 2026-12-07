@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <rect width="512" height="512" rx="96" fill="#110E0D"/>
-  <circle cx="256" cy="256" r="142" fill="#B52328"/>
-  <path d="M98 414L154 358" stroke="#110E0D" stroke-width="46" stroke-linecap="round"/>
-  <path d="M98 414L154 358" stroke="#F8F2EA" stroke-width="30" stroke-linecap="round"/>
-  <path d="M180 332L376 136C394 118 414 96 420 74C396 84 374 102 356 120L160 316Z" fill="#F8F2EA" stroke="#110E0D" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M138 302L210 374" stroke="#110E0D" stroke-width="26" stroke-linecap="round"/>
-  <path d="M142 306L206 370" stroke="#D4A359" stroke-width="14" stroke-linecap="round"/>
-  <path d="M164 328L186 350" stroke="#D4A359" stroke-width="24" stroke-linecap="butt"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="4" fill="#110E0D"/>
+  <rect x="0" y="54" width="64" height="10" fill="#B52328"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Impact, 'Arial Narrow', 'Anton', sans-serif" font-weight="900" font-size="36" letter-spacing="1.5" fill="#F8F2EA">YK</text>
 </svg>

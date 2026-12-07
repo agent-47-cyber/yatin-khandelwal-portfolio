@@ -10,6 +10,9 @@ pub struct SiteConfig {
     pub availability: &'static str,
     pub contact_email: &'static str,
     pub github_url: &'static str,
+    pub linkedin_url: &'static str,
+    pub instagram_url: &'static str,
+    pub instagram_handle: &'static str,
     pub katana_cursor_image: &'static str,
 }
 
@@ -24,6 +27,9 @@ pub const SITE_CONFIG: SiteConfig = SiteConfig {
     availability: "Open to Freelance & Internships",
     contact_email: "khandelwalyatin2@gmail.com",
     github_url: "https://github.com/agent-47-cyber",
+    linkedin_url: "https://www.linkedin.com/in/yatin-khandelwal-276068271/",
+    instagram_url: "https://www.instagram.com/_this_is_yatin",
+    instagram_handle: "_this_is_yatin",
     katana_cursor_image: "/images/katana-cursor.png",
 };
 
@@ -155,6 +161,7 @@ pub struct MissionMetric {
 }
 
 #[derive(Clone, Copy)]
+#[allow(dead_code)]
 pub struct Mission {
     pub slug: &'static str,
     pub tale_code: &'static str,
@@ -165,6 +172,7 @@ pub struct Mission {
     pub year: &'static str,
     pub status: &'static str,
     pub image: &'static str,
+    pub secondary_image: Option<&'static str>,
     pub tsushima_bg: &'static str,
     pub summary: &'static str,
     pub objective: &'static str,
@@ -186,16 +194,17 @@ pub const MAIN_MISSIONS: &[Mission] = &[
         role: "Creator & Systems Engineer",
         year: "2026",
         status: "Active Build",
-        image: "/tsushima/gallery/tsushima-01.jpg",
+        image: "/projects/shadow6-general.jpg",
+        secondary_image: Some("/projects/shadow6-models.jpg"),
         tsushima_bg: "/tsushima/gallery/tsushima-08.jpg",
-        summary: "Speak naturally. Stay on target. An offline-first Windows voice typing companion supporting Hindi and English with Roman Hinglish transcription via global hotkeys.",
-        objective: "Voice dictation tools break down when speakers naturally mix Hindi and English, or force cloud round-trips with privacy risk. The goal was a local-first desktop companion that transcribes bilingual speech into crisp Roman Hinglish right inside the active application without ever triggering accidental form submits.",
-        architecture: "Built on a Python Windows tray architecture separating the audio capture worker, local faster-whisper large-v3/medium model-host subprocess, floating status overlay, and non-destructive text injection paired with LiveWhisper's Hindi romanization pipeline.",
+        summary: "Offline-first Windows desktop voice typing with Ctrl+1 global hotkey, Roman Hinglish transcription, custom vocabulary, and a built-in Whisper model manager.",
+        objective: "Voice dictation tools break down when speakers naturally mix Hindi and English, or force cloud round-trips with privacy risk. SHADOW-6 runs 100% locally on Windows—transcribing bilingual speech into crisp Roman Hinglish inside any active app with safe Clipboard or Typing paste modes and zero accidental submits.",
+        architecture: "Built on a Python Windows desktop dashboard (General, Models, and History tabs) separating the Realtek/mic capture worker, local faster-whisper model manager (Distil Large v3, Large v3 Turbo, Medium, Small, Base, Tiny, Large v3), custom vocabulary & auto-formatting pipeline, and LiveWhisper Hindi-to-Roman-Hinglish conversion.",
         flow: &[
-            MissionFlowStep { step: "01", title: "Global Hotkey & Capture", detail: "System-wide hotkey activates the dedicated microphone worker while keeping focus in your target window." },
-            MissionFlowStep { step: "02", title: "Isolated Model Subprocess", detail: "Runs faster-whisper locally (preferring cached Hugging Face weights) for zero cloud dependency." },
-            MissionFlowStep { step: "03", title: "Roman Hinglish Pipeline", detail: "Converts Devanagari/Hindi spans into natural Roman Hinglish while preserving English spans intact." },
-            MissionFlowStep { step: "04", title: "Safe Text Injection", detail: "Injects reviewed transcription cleanly without pressing Enter, submitting forms, or firing unintended commands." },
+            MissionFlowStep { step: "01", title: "Ctrl+1 Global Hotkey", detail: "Toggle dictation from any Windows app with adjustable mic sensitivity and soft audio chime feedback." },
+            MissionFlowStep { step: "02", title: "Local Model Manager", detail: "Download and switch between Distil Large v3, Large v3 Turbo, Medium, Small, Base, Tiny, and Large v3 locally." },
+            MissionFlowStep { step: "03", title: "Roman Hinglish & Vocab", detail: "Writes spoken Hindi in Latin letters while preserving English terms and user-defined custom vocabulary." },
+            MissionFlowStep { step: "04", title: "Safe Injection & History", detail: "Auto-formats capitalization/spacing, saves dictation history, and injects via Clipboard or Typing mode without pressing Enter." },
         ],
         stack: &["Python", "faster-whisper", "LiveWhisper", "Windows Tray", "Offline AI"],
         github_url: "https://github.com/agent-47-cyber/shadow-6",
@@ -215,7 +224,8 @@ pub const MAIN_MISSIONS: &[Mission] = &[
         role: "Full-Stack & System Architect",
         year: "2026",
         status: "Verified Release",
-        image: "/tsushima/gallery/tsushima-05.jpg",
+        image: "/projects/citypulse-live.png",
+        secondary_image: None,
         tsushima_bg: "/tsushima/gallery/tsushima-14.jpg",
         summary: "Unifies fragmented civic feeds into a resident-friendly spatial dashboard with normalized 3-hour trend charts, live Leaflet mapping, and failure-aware provider contracts.",
         objective: "Built for AmiHacks Problem Statement 2 to unify fragmented urban feeds in Jaipur with complete source transparency. Live Open-Meteo weather and AQI readings stay clearly separated from labelled transport and civic simulations, with explicit outage states whenever an upstream feed degrades.",
@@ -244,7 +254,8 @@ pub const MAIN_MISSIONS: &[Mission] = &[
         role: "Full-Stack & UI Engineer",
         year: "2026",
         status: "Deployed Live",
-        image: "/tsushima/gallery/tsushima-19.jpg",
+        image: "/projects/devscope-live.png",
+        secondary_image: None,
         tsushima_bg: "/tsushima/gallery/tsushima-25.jpg",
         summary: "An AI-powered developer intelligence dashboard that parses resumes, evaluates LinkedIn profiles, audits GitHub repositories, and pinpoints job-match and project gaps.",
         objective: "Engineers and students lack clear, unified feedback connecting what their resume claims, what their GitHub repos prove, and what target roles actually demand. DevScope AI consolidates all three evaluations inside one fast analytical workspace.",
@@ -273,7 +284,8 @@ pub const MAIN_MISSIONS: &[Mission] = &[
         role: "Lead Freelance Developer",
         year: "2026",
         status: "Live Production",
-        image: "/tsushima/gallery/tsushima-04.jpg",
+        image: "/projects/wisdom-live.png",
+        secondary_image: None,
         tsushima_bg: "/tsushima/gallery/tsushima-18.jpg",
         summary: "Full commercial storefront, repair workshop showcase, and course explorer engineered for Wisdom Computers (Pratap Nagar, Jaipur) and deployed on Cloudflare Pages.",
         objective: "Deliver a fast, trustworthy digital flagship for an established Jaipur computer store, repair center, and training institute—converting local visitors straight into structured WhatsApp Business inquiries.",

@@ -165,8 +165,8 @@ function initCursorAndSlashes() {
     visible: false,
   };
 
-  const SLASH_ANGLES = [-0.56, 0.45, -0.24, 0.7, -0.84];
   let combo = 0;
+  let slashDir = -1;
   let lastClickMs = 0;
   const trail = [];
   const slashes = [];
@@ -246,19 +246,12 @@ function initCursorAndSlashes() {
     lastClickMs = now;
     pos.swing = 1;
 
-    const baseCut = 0.62 + (Math.random() - 0.5) * 0.12;
-    const firstAngle = combo % 2 === 1 ? -baseCut : baseCut;
-    const secondAngle = -firstAngle + (Math.random() - 0.5) * 0.1;
-    const length = 215 + combo * 24;
-    const cx = e.clientX;
-    const cy = e.clientY;
+    // Alternate cleanly: click 1 cuts one diagonal (/), click 2 cuts the opposite diagonal (\)
+    const angle = slashDir * (0.58 + (Math.random() - 0.5) * 0.08);
+    slashDir = -slashDir;
+    const length = 225 + combo * 24;
 
-    // Cross-cut (X-slash): primary diagonal cut followed immediately by intersecting return cut
-    spawnCut(cx, cy, firstAngle, length, 10);
-    window.setTimeout(() => {
-      pos.swing = 0.85;
-      spawnCut(cx, cy, secondAngle, length * 0.96, 10);
-    }, 55);
+    spawnCut(e.clientX, e.clientY, angle, length, 14);
   };
 
   const onPointerLeave = () => {
@@ -322,7 +315,7 @@ function initCursorAndSlashes() {
       for (let i = slashes.length - 1; i >= 0; i--) {
         const s = slashes[i];
         s.flash = Math.max(0, s.flash - 0.11);
-        s.scarLife = Math.max(0, s.scarLife - 0.013);
+        s.scarLife = Math.max(0, s.scarLife - 0.0095);
         if (s.scarLife <= 0) {
           slashes.splice(i, 1);
           continue;

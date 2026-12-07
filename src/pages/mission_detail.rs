@@ -33,91 +33,112 @@ pub fn MissionDetailPage() -> impl IntoView {
                 Some(idx) => {
                     let mission = MAIN_MISSIONS[idx];
                     let next_mission = MAIN_MISSIONS[(idx + 1) % MAIN_MISSIONS.len()];
+                    let num = format!("{:02}", idx + 1);
 
                     view! {
                         <div class="min-h-screen washi-scroll flex flex-col">
-                            <header class="sticky top-0 z-30 border-b border-[#1A1614]/14 bg-[#F8F2EA]/92 backdrop-blur-md">
-                                <div class="mx-auto max-w-5xl px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+                            <header class="sticky top-0 z-30 border-b border-[#1A1614]/14 bg-[#F8F2EA]/94 backdrop-blur-md">
+                                <div class="mx-auto max-w-6xl px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
                                     <A
                                         href="/#work"
-                                        attr:class="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-[0.14em] sm:tracking-[0.18em] text-[#B52328] hover:underline uppercase shrink-0"
+                                        attr:class="inline-flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.16em] text-[#1A1614] hover:text-[#B52328] uppercase shrink-0"
                                     >
-                                        <span>"← RETURN TO TALES"</span>
+                                        <span class="relative flex h-7 w-7 items-center justify-center bg-[#110E0D] overflow-hidden">
+                                            <span class="font-impact text-[14px] leading-none tracking-wider text-[#F8F2EA] pb-0.5">"YK"</span>
+                                            <span aria-hidden="true" class="absolute bottom-0 left-0 right-0 h-[3px] bg-[#B52328]" />
+                                        </span>
+                                        <span>"← ALL WORK"</span>
                                     </A>
                                     <span class="font-mono text-[10px] tracking-[0.14em] sm:tracking-[0.2em] text-[#62584F] uppercase truncate">
-                                        {format!("{} · {}", mission.tale_code, mission.status)}
+                                        {format!("CHAPTER 02.{} · {}", num, mission.status)}
                                     </span>
                                 </div>
                             </header>
 
-                            <main class="flex-1 mx-auto w-full max-w-5xl px-5 sm:px-8 py-12 sm:py-16">
-                                <div class="flex flex-wrap items-center gap-3 mb-3">
-                                    <span class="seal-crimson px-2.5 py-0.5 font-mono text-[10px] tracking-[0.18em] uppercase">
-                                        {mission.tale_code}
-                                    </span>
-                                    <span class="border border-[#1A1614]/25 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#1A1614] uppercase">
-                                        {mission.badge}
-                                    </span>
-                                </div>
+                            <main class="relative flex-1 mx-auto w-full max-w-6xl px-5 sm:px-8 py-12 sm:py-16 overflow-x-clip">
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none select-none hidden md:block absolute top-6 right-8 font-impact text-[12rem] leading-none text-outline-watermark"
+                                >
+                                    {num.clone()}
+                                </span>
 
-                                <h1 class="font-serif text-5xl sm:text-7xl font-normal text-[#1A1614] leading-[0.95]">
-                                    {mission.title}
-                                </h1>
-                                <p class="mt-3 font-serif italic text-xl sm:text-2xl text-[#62584F]">
-                                    {mission.subtitle}
-                                </p>
-
-                                <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-[#1A1614]/15 py-5">
-                                    <div class="flex flex-wrap gap-6 font-mono text-xs uppercase">
-                                        <div>
-                                            <span class="block text-[10px] text-[#62584F]">"ROLE"</span>
-                                            <span class="text-[#1A1614]">{mission.role}</span>
-                                        </div>
-                                        <div>
-                                            <span class="block text-[10px] text-[#62584F]">"STATUS"</span>
-                                            <span class="text-[#B52328] font-semibold">{mission.status}</span>
-                                        </div>
-                                        <div>
-                                            <span class="block text-[10px] text-[#62584F]">"YEAR"</span>
-                                            <span class="text-[#1A1614]">{mission.year}</span>
-                                        </div>
+                                <div class="relative z-10 max-w-3xl">
+                                    <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase text-[#B52328] mb-3">
+                                        <span class="font-jp text-sm">"第二章"</span>
+                                        <span>{format!("// CHAPTER 02.{} — {}", num, mission.badge)}</span>
                                     </div>
 
-                                    <div class="flex flex-wrap gap-3">
-                                        <a
-                                            href=mission.github_url
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="inline-flex items-center gap-2 border border-[#1A1614]/30 px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase text-[#1A1614] hover:border-[#B52328]"
-                                        >
-                                            <GitHubMark class="h-4 w-4" />
-                                            <span>"SOURCE CODE"</span>
-                                        </a>
-                                        {mission.live_url.map(|url| view! {
+                                    <h1 class="font-impact text-6xl sm:text-8xl uppercase text-[#1A1614] leading-[0.88]">
+                                        {mission.title}
+                                    </h1>
+                                    <p class="mt-5 font-serif text-xl sm:text-2xl text-[#2D2722]/90 leading-snug max-w-2xl">
+                                        {mission.summary}
+                                    </p>
+                                </div>
+
+                                <div class="relative z-10 mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 border-y border-[#1A1614]/25 py-5 font-mono text-xs">
+                                    <div>
+                                        <span class="block text-[10px] tracking-[0.18em] text-[#62584F] uppercase mb-1">"ROLE"</span>
+                                        <span class="text-[#1A1614] font-semibold">{mission.role}</span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[10px] tracking-[0.18em] text-[#62584F] uppercase mb-1">"STATUS"</span>
+                                        <span class="text-[#1A1614] font-semibold">{mission.status}</span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[10px] tracking-[0.18em] text-[#62584F] uppercase mb-1">"FOCUS"</span>
+                                        <span class="inline-block seal-crimson px-2 py-0.5 text-[9px] tracking-[0.14em] uppercase">{mission.badge}</span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[10px] tracking-[0.18em] text-[#62584F] uppercase mb-1">"LINKS"</span>
+                                        <div class="flex flex-wrap items-center gap-3">
+                                            {mission.live_url.map(|url| view! {
+                                                <a
+                                                    href=url
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="text-[#B52328] font-semibold underline hover:text-[#1A1614]"
+                                                >
+                                                    "Live site ↗"
+                                                </a>
+                                            })}
                                             <a
-                                                href=url
+                                                href=mission.github_url
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                class="inline-flex items-center gap-2 bg-[#1A1614] text-[#F8F2EA] px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase hover:bg-[#B52328] transition-colors"
+                                                class="inline-flex items-center gap-1 text-[#1A1614] underline hover:text-[#B52328]"
                                             >
-                                                <span>"LIVE DEPLOYMENT ↗"</span>
+                                                <GitHubMark class="h-3.5 w-3.5" />
+                                                <span>"GitHub ↗"</span>
                                             </a>
-                                        })}
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="mt-10 grid grid-cols-1 md:grid-cols-12 gap-4">
-                                    <div class="md:col-span-8 border border-[#1A1614]/15 overflow-hidden bg-[#EFE6D8]">
-                                        <img src=mission.image alt=mission.title class="w-full h-full max-h-[420px] object-cover" />
-                                    </div>
-                                    <div class="md:col-span-4 border border-[#1A1614]/15 overflow-hidden bg-[#130F0E]">
-                                        <img
-                                            src=mission.tsushima_bg
-                                            alt=format!("{} Tsushima mood", mission.title)
-                                            class="w-full h-full max-h-[420px] object-cover"
-                                        />
-                                    </div>
-                                </div>
+                                {match mission.secondary_image {
+                                    Some(sec_img) => view! {
+                                        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+                                            <figure class="border-2 border-[#1A1614]/85 bg-[#110E0D] overflow-hidden shadow-xl">
+                                                <img src=mission.image alt=format!("{} — General Controls", mission.title) class="w-full h-auto object-cover" />
+                                                <figcaption class="px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F2EA]/80 border-t border-white/15">
+                                                    "01 // GENERAL & ROMAN HINGLISH CONTROLS"
+                                                </figcaption>
+                                            </figure>
+                                            <figure class="border-2 border-[#1A1614]/85 bg-[#110E0D] overflow-hidden shadow-xl">
+                                                <img src=sec_img alt=format!("{} — Local Whisper Models", mission.title) class="w-full h-auto object-cover" />
+                                                <figcaption class="px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F2EA]/80 border-t border-white/15">
+                                                    "02 // LOCAL FASTER-WHISPER MODEL MANAGER"
+                                                </figcaption>
+                                            </figure>
+                                        </div>
+                                    }.into_any(),
+                                    None => view! {
+                                        <div class="mt-10 border-2 border-[#1A1614]/85 bg-[#110E0D] overflow-hidden shadow-xl">
+                                            <img src=mission.image alt=format!("{} — Live Interface", mission.title) class="w-full h-auto max-h-[620px] object-cover object-top" />
+                                        </div>
+                                    }.into_any(),
+                                }}
 
                                 <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
                                     {mission.metrics.iter().map(|m| view! {

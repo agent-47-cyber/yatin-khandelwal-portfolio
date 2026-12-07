@@ -236,7 +236,7 @@ pub fn FreelanceSection() -> impl IntoView {
                                     required
                                     prop:value=move || name.get()
                                     on:input=move |ev| set_name.set(event_target_value(&ev))
-                                    placeholder="Alex Mercer"
+                                    placeholder="Your name"
                                     class="w-full bg-[#191413] border border-white/20 px-3.5 py-2.5 text-sm text-[#F8F2EA] placeholder:text-[#A89E91]/50 focus:border-[#B52328] focus:outline-none"
                                 />
                             </label>

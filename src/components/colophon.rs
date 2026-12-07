@@ -91,10 +91,49 @@ pub fn ContactColophon() -> impl IntoView {
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10 font-mono text-[11px] tracking-[0.16em] uppercase">
                         <a
+                            href=SITE_CONFIG.github_url
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex items-center justify-between border border-white/20 bg-black/45 px-4 py-3.5 text-[#F8F2EA] hover:border-[#B52328] hover:bg-[#B52328]/15 transition-colors"
+                        >
+                            <div>
+                                <span class="block text-[9px] text-[#A89E91]">"GITHUB"</span>
+                                <span class="font-semibold">{SITE_CONFIG.handle}</span>
+                            </div>
+                            <span class="text-[#B52328] text-sm">"↗"</span>
+                        </a>
+                        <a
+                            href=SITE_CONFIG.linkedin_url
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex items-center justify-between border border-white/20 bg-black/45 px-4 py-3.5 text-[#F8F2EA] hover:border-[#B52328] hover:bg-[#B52328]/15 transition-colors"
+                        >
+                            <div>
+                                <span class="block text-[9px] text-[#A89E91]">"LINKEDIN"</span>
+                                <span class="font-semibold">"yatin-khandelwal"</span>
+                            </div>
+                            <span class="text-[#B52328] text-sm">"↗"</span>
+                        </a>
+                        <a
+                            href=SITE_CONFIG.instagram_url
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex items-center justify-between border border-white/20 bg-black/45 px-4 py-3.5 text-[#F8F2EA] hover:border-[#B52328] hover:bg-[#B52328]/15 transition-colors"
+                        >
+                            <div>
+                                <span class="block text-[9px] text-[#A89E91]">"INSTAGRAM"</span>
+                                <span class="font-semibold">{format!("@{}", SITE_CONFIG.instagram_handle)}</span>
+                            </div>
+                            <span class="text-[#B52328] text-sm">"↗"</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 font-mono text-[10px] tracking-[0.16em] uppercase">
+                        <a
                             href="https://citypulse-iota-bice.vercel.app/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="flex items-center justify-between border border-white/15 bg-black/35 px-4 py-3 text-[#F8F2EA]/85 hover:border-[#B52328] hover:text-[#F8F2EA] transition-colors"
+                            class="flex items-center justify-between border border-white/12 bg-black/25 px-4 py-2.5 text-[#F8F2EA]/75 hover:border-[#B52328] hover:text-[#F8F2EA] transition-colors"
                         >
                             <span>"CITYPULSE LIVE"</span>
                             <span class="text-[#B52328]">"↗"</span>
@@ -103,7 +142,7 @@ pub fn ContactColophon() -> impl IntoView {
                             href="https://devscopeai-nine.vercel.app/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="flex items-center justify-between border border-white/15 bg-black/35 px-4 py-3 text-[#F8F2EA]/85 hover:border-[#B52328] hover:text-[#F8F2EA] transition-colors"
+                            class="flex items-center justify-between border border-white/12 bg-black/25 px-4 py-2.5 text-[#F8F2EA]/75 hover:border-[#B52328] hover:text-[#F8F2EA] transition-colors"
                         >
                             <span>"DEVSCOPE AI"</span>
                             <span class="text-[#B52328]">"↗"</span>
@@ -112,7 +151,7 @@ pub fn ContactColophon() -> impl IntoView {
                             href="https://wisdom-computers.pages.dev"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="flex items-center justify-between border border-white/15 bg-black/35 px-4 py-3 text-[#F8F2EA]/85 hover:border-[#B52328] hover:text-[#F8F2EA] transition-colors"
+                            class="flex items-center justify-between border border-white/12 bg-black/25 px-4 py-2.5 text-[#F8F2EA]/75 hover:border-[#B52328] hover:text-[#F8F2EA] transition-colors"
                         >
                             <span>"WISDOM STORE"</span>
                             <span class="text-[#B52328]">"↗"</span>
