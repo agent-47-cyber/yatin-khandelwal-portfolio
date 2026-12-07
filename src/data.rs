@@ -296,6 +296,7 @@ pub const MAIN_MISSIONS: &[Mission] = &[
 ];
 
 #[derive(Clone, Copy)]
+#[allow(dead_code)]
 pub struct SideQuest {
     pub id: &'static str,
     pub code: &'static str,
@@ -426,6 +427,7 @@ pub const ARSENAL_DECK: &[ArsenalLayer] = &[
 ];
 
 #[derive(Clone, Copy)]
+#[allow(dead_code)]
 pub struct QuestLogEntry {
     pub index: &'static str,
     pub period: &'static str,
@@ -478,21 +480,7 @@ pub const QUEST_LOG: &[QuestLogEntry] = &[
 ];
 
 #[derive(Clone, Copy)]
-pub struct MomentTile {
-    pub scene_id: &'static str,
-    pub src: &'static str,
-    pub tag: &'static str,
-    pub caption: &'static str,
-}
-
-pub const MOMENTS_GALLERY: &[MomentTile] = &[
-    MomentTile { scene_id: "tsushima-05", src: "/tsushima/gallery/tsushima-05.jpg", tag: "AI SYSTEMS · SHADOW-6", caption: "Offline Roman Hinglish speech pipeline on Windows" },
-    MomentTile { scene_id: "tsushima-14", src: "/tsushima/gallery/tsushima-14.jpg", tag: "AMIHACKS PS-2 · CITYPULSE", caption: "Outage-aware Jaipur civic map & 3-hour telemetry" },
-    MomentTile { scene_id: "tsushima-04", src: "/tsushima/gallery/tsushima-04.jpg", tag: "CLOUDFLARE PAGES · WISDOM", caption: "Production storefront & repair portal in Jaipur" },
-    MomentTile { scene_id: "tsushima-25", src: "/tsushima/gallery/tsushima-25.jpg", tag: "CAREER AI · DEVSCOPE AI", caption: "Resume, LinkedIn & GitHub project-gap analyzer" },
-];
-
-#[derive(Clone, Copy)]
+#[allow(dead_code)]
 pub struct FreelanceContract {
     pub id: &'static str,
     pub tab_label: &'static str,
@@ -520,7 +508,7 @@ pub const FREELANCE_CONTRACTS: &[FreelanceContract] = &[
         id: "fullstack",
         tab_label: "Full-Stack Apps",
         short_desc: "End-to-end Next.js, TypeScript & Supabase builds",
-        proof: "DevScope AI · CityPulse · PG Project",
+        proof: "DevScope AI · CityPulse",
         turnaround: "2–5 weeks",
     },
     FreelanceContract {

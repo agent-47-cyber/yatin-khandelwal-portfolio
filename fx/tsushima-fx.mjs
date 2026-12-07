@@ -9,8 +9,18 @@ let activeCleanup = null;
 let cursorCleanup = null;
 let lenisInstance = null;
 let currentParticleMode = "autumn";
+let preloaderTween = null;
+let preloaderExited = false;
 
 function runPreloaderCurtain(onComplete) {
+  if (preloaderExited) return;
+  preloaderExited = true;
+  if (preloaderTween) {
+    preloaderTween.kill();
+    preloaderTween = null;
+  }
+  setScrollLocked(false);
+
   const slash = document.querySelector("[data-preloader-slash]");
   const center = document.querySelector("[data-preloader-center]");
   const topC = document.querySelector("[data-preloader-top]");
@@ -26,14 +36,14 @@ function runPreloaderCurtain(onComplete) {
     tl.fromTo(
       slash,
       { scaleX: 0, opacity: 1 },
-      { scaleX: 1, opacity: 1, duration: 0.22, ease: "power3.out" }
-    ).to(slash, { opacity: 0, duration: 0.24 }, "+=0.06");
+      { scaleX: 1, opacity: 1, duration: 0.16, ease: "power3.out" }
+    ).to(slash, { opacity: 0, duration: 0.18 }, "+=0.03");
   }
 
   if (center) {
     tl.to(
       center,
-      { opacity: 0, scale: 1.03, duration: 0.22, ease: "power2.in" },
+      { opacity: 0, scale: 1.02, duration: 0.16, ease: "power2.in" },
       "<"
     );
   }
@@ -41,16 +51,76 @@ function runPreloaderCurtain(onComplete) {
   if (topC && botC) {
     tl.to(
       topC,
-      { yPercent: -100, duration: 0.65, ease: "power4.inOut" },
-      "-=0.12"
+      { yPercent: -100, duration: 0.42, ease: "power4.inOut" },
+      "-=0.08"
     ).to(
       botC,
-      { yPercent: 100, duration: 0.65, ease: "power4.inOut" },
+      { yPercent: 100, duration: 0.42, ease: "power4.inOut" },
       "<"
     );
   } else if (typeof onComplete === "function") {
     onComplete();
   }
+}
+
+function startPreloaderSequence(onComplete) {
+  preloaderExited = false;
+  if (preloaderTween) {
+    preloaderTween.kill();
+    preloaderTween = null;
+  }
+
+  const counterEl = document.querySelector("[data-preloader-counter]");
+  const phaseEl = document.querySelector("[data-preloader-phase]");
+  const fillEl = document.querySelector("[data-preloader-fill]");
+  const barEl = document.querySelector("[data-preloader-bar]");
+  const bladeEl = document.querySelector("[data-preloader-blade]");
+  const trackEl = document.querySelector("[data-preloader-track]");
+
+  const state = { val: 0 };
+  let lastPct = -1;
+
+  const applyFrame = () => {
+    const v = Math.min(100, Math.max(0, state.val));
+    const pct = Math.round(v);
+    if (pct !== lastPct) {
+      lastPct = pct;
+      if (counterEl) counterEl.textContent = String(pct).padStart(3, "0");
+      if (phaseEl) {
+        phaseEl.textContent =
+          pct < 35
+            ? "UNSHEATHING BLADE..."
+            : pct < 75
+              ? "INKING CHAPTER 01..."
+              : "ENTER TSUSHIMA";
+      }
+    }
+    if (fillEl) {
+      fillEl.style.clipPath = `inset(0 ${(100 - v).toFixed(2)}% 0 0)`;
+    }
+    if (barEl) {
+      barEl.style.transform = `scaleX(${(v / 100).toFixed(4)})`;
+    }
+    if (bladeEl && trackEl) {
+      const x = (v / 100) * trackEl.clientWidth;
+      bladeEl.style.transform = `translate3d(${x.toFixed(1)}px, -50%, 0)`;
+    }
+  };
+
+  preloaderTween = gsap.to(state, {
+    val: 100,
+    duration: 0.85,
+    ease: "power2.inOut",
+    onUpdate: applyFrame,
+    onComplete: () => {
+      applyFrame();
+      runPreloaderCurtain(onComplete);
+    },
+  });
+}
+
+function skipPreloaderSequence(onComplete) {
+  runPreloaderCurtain(onComplete);
 }
 
 function initCursorAndSlashes() {
@@ -909,10 +979,6 @@ function initScrollAnimations(onHeroSceneChange) {
         y: 0, scale: 1, opacity: 1, duration: 0.6, stagger: 0.12, ease: "power3.out",
         scrollTrigger: { trigger: "[data-chronicle-milestones]", start: "top 95%", end: "top 54%", scrub: 0.55 },
       });
-      gsap.fromTo("[data-moment-tile]", { y: 48, scale: 0.94, opacity: 0 }, {
-        y: 0, scale: 1, opacity: 1, duration: 0.55, stagger: 0.1, ease: "power3.out",
-        scrollTrigger: { trigger: "[data-moments-strip]", start: "top 95%", end: "top 58%", scrub: 0.55 },
-      });
     }
 
     // Chapter 05: Freelance
@@ -1042,7 +1108,8 @@ window.__tsushimaFx = {
   initCursorAndSlashes,
   initPortfolioFx,
   destroyPortfolioFx,
-  runPreloaderCurtain,
+  startPreloaderSequence,
+  skipPreloaderSequence,
   scrollToSelector,
   scrollToY,
   scrollToHeroScene,

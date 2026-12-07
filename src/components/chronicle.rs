@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 use crate::components::artifacts::StrawKasaArtifact;
-use crate::data::{MOMENTS_GALLERY, QUEST_LOG, SITE_CONFIG};
+use crate::data::{QUEST_LOG, SITE_CONFIG};
 
 #[component]
 pub fn ChronicleSection() -> impl IntoView {
@@ -106,42 +106,6 @@ pub fn ChronicleSection() -> impl IntoView {
                             </ul>
                         </article>
                     }).collect_view()}
-                </div>
-
-                <div data-moments-strip class="mt-16 pt-10 border-t border-[#1A1614]/15">
-                    <div class="flex flex-wrap items-baseline justify-between gap-4 mb-6">
-                        <h3 class="font-impact text-3xl uppercase text-[#1A1614]">
-                            "OFF THE PAGE · HACKATHONS & BUILDS"
-                        </h3>
-                        <span class="font-mono text-[10px] tracking-[0.18em] text-[#62584F] uppercase">
-                            "JAIPUR · AMIHACKS · CLOUDFLARE EDGE · OPEN SOURCE"
-                        </span>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        {MOMENTS_GALLERY.iter().map(|m| view! {
-                            <figure
-                                data-moment-tile
-                                class="group border border-[#1A1614]/18 bg-[#F8F2EA] p-2.5"
-                            >
-                                <div class="aspect-[4/3] overflow-hidden bg-[#110E0D]">
-                                    <img
-                                        src=m.src
-                                        alt=m.caption
-                                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                    />
-                                </div>
-                                <figcaption class="pt-3 pb-1 px-1 space-y-1">
-                                    <span class="block font-mono text-[9px] tracking-[0.18em] text-[#B52328] uppercase">
-                                        {m.tag}
-                                    </span>
-                                    <span class="block font-serif text-sm text-[#1A1614]">
-                                        {m.caption}
-                                    </span>
-                                </figcaption>
-                            </figure>
-                        }).collect_view()}
-                    </div>
                 </div>
             </div>
         </section>

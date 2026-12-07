@@ -16,8 +16,11 @@ extern "C" {
     #[wasm_bindgen(js_namespace = ["window", "__tsushimaFx"], js_name = destroyPortfolioFx)]
     pub fn destroy_portfolio_fx();
 
-    #[wasm_bindgen(js_namespace = ["window", "__tsushimaFx"], js_name = runPreloaderCurtain)]
-    pub fn run_preloader_curtain(on_complete: &js_sys::Function);
+    #[wasm_bindgen(js_namespace = ["window", "__tsushimaFx"], js_name = startPreloaderSequence)]
+    pub fn start_preloader_sequence(on_complete: &js_sys::Function);
+
+    #[wasm_bindgen(js_namespace = ["window", "__tsushimaFx"], js_name = skipPreloaderSequence)]
+    pub fn skip_preloader_sequence(on_complete: &js_sys::Function);
 
     #[wasm_bindgen(js_namespace = ["window", "__tsushimaFx"], js_name = scrollToSelector)]
     pub fn scroll_to_selector(selector: &str);
