@@ -1,18 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="bladeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#B52328"/>
-      <stop offset="55%" stop-color="#C98E27"/>
-      <stop offset="100%" stop-color="#FFF8EE"/>
+    <linearGradient id="ykBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2438"/>
+      <stop offset="52%" stop-color="#C81625"/>
+      <stop offset="100%" stop-color="#1A0C0E"/>
+    </linearGradient>
+    <linearGradient id="ykGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#FF6F00"/>
     </linearGradient>
   </defs>
-  <!-- Octagonal Samurai Lacquer Kamon Crest -->
-  <polygon points="18,3 46,3 61,18 61,46 46,61 18,61 3,46 3,18" fill="#110E0D" stroke="#C98E27" stroke-width="2.2"/>
-  <polygon points="20,7 44,7 57,20 57,44 44,57 20,57 7,44 7,20" fill="none" stroke="#B52328" stroke-width="1" stroke-opacity="0.7"/>
-  <!-- Twin Mountain Sakai-inspired Silhouette -->
-  <polygon points="32,12 42,24 22,24" fill="#B52328" fill-opacity="0.32"/>
-  <!-- Diagonal Katana Slash Ribbon -->
-  <path d="M9,52 L55,12" stroke="url(#bladeGrad)" stroke-width="2.4" stroke-linecap="round"/>
-  <!-- Engraved Initials -->
-  <text x="32" y="42" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="24" letter-spacing="1.5" fill="#F8F2EA">YK</text>
+  <!-- Full-bleed Chamfered Samurai Lacquer Tile -->
+  <polygon points="8,1 56,1 63,8 63,56 56,63 8,63 1,56 1,8" fill="url(#ykBg)" stroke="url(#ykGold)" stroke-width="2.8"/>
+  <!-- Diagonal Katana Gleam Slash -->
+  <polygon points="3,52 52,3 59,3 10,59 3,59" fill="#FFE082" fill-opacity="0.22"/>
+  <path d="M5,57 L58,5" stroke="url(#ykGold)" stroke-width="2" stroke-linecap="round" stroke-opacity="0.85"/>
+  <!-- Bold Full-Scale Geometric Y -->
+  <polygon points="5,11 14,11 19,25 24,11 33,11 23,35 23,53 15,53 15,35" fill="#FFFFFF" stroke="#110E0D" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"/>
+  <!-- Bold Full-Scale Geometric K -->
+  <polygon points="36,11 44,11 44,28 52,11 60,11 50,31 60,53 51.5,53 44,36 44,53 36,53" fill="#FFFFFF" stroke="#110E0D" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"/>
 </svg>

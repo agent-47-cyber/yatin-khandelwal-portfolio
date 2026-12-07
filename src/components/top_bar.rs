@@ -41,22 +41,12 @@ pub fn TsushimaTopBar(scroll_progress: ReadSignal<f64>) -> impl IntoView {
                     on:click=move |_| go("#opening")
                     class="inline-flex items-center gap-2.5 cursor-pointer group shrink-0"
                 >
-                    <span class="relative flex h-8 w-8 items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-                        <svg viewBox="0 0 64 64" class="h-8 w-8" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="navBlade" x1="0%" y1="100%" x2="100%" y2="0%">
-                                    <stop offset="0%" stop-color="#B52328" />
-                                    <stop offset="55%" stop-color="#C98E27" />
-                                    <stop offset="100%" stop-color="#FFF8EE" />
-                                </linearGradient>
-                            </defs>
-                            <polygon points="18,3 46,3 61,18 61,46 46,61 18,61 3,46 3,18" fill="#110E0D" stroke="#C98E27" stroke-width="2.4" />
-                            <polygon points="20,7 44,7 57,20 57,44 44,57 20,57 7,44 7,20" fill="none" stroke="#B52328" stroke-width="1.2" stroke-opacity="0.75" />
-                            <path d="M10,51 L54,13" stroke="url(#navBlade)" stroke-width="2.4" stroke-linecap="round" />
-                        </svg>
-                        <span class="absolute inset-0 flex items-center justify-center font-serif font-bold text-[11px] tracking-[0.08em] text-[#F8F2EA]">
-                            {SITE_CONFIG.initials}
-                        </span>
+                    <span class="relative flex h-9 w-9 items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                        <img
+                            src="/icon.svg?v=yk4"
+                            alt=format!("{} Crest", SITE_CONFIG.initials)
+                            class="h-9 w-9 object-contain drop-shadow-[0_0_10px_rgba(255,36,56,0.45)]"
+                        />
                     </span>
                     <span class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#F8F2EA]">
                         {format!("{} {}", SITE_CONFIG.first_name, SITE_CONFIG.last_name)}

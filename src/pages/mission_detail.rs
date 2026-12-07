@@ -43,14 +43,12 @@ pub fn MissionDetailPage() -> impl IntoView {
                                         href="/#work"
                                         attr:class="inline-flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.16em] text-[#1A1614] hover:text-[#B52328] uppercase shrink-0"
                                     >
-                                        <span class="relative flex h-8 w-8 items-center justify-center">
-                                            <svg viewBox="0 0 64 64" class="h-8 w-8" aria-hidden="true">
-                                                <polygon points="18,3 46,3 61,18 61,46 46,61 18,61 3,46 3,18" fill="#110E0D" stroke="#C98E27" stroke-width="2.4" />
-                                                <path d="M10,51 L54,13" stroke="#B52328" stroke-width="2.4" stroke-linecap="round" />
-                                            </svg>
-                                            <span class="absolute inset-0 flex items-center justify-center font-serif font-bold text-[11px] text-[#F8F2EA]">
-                                                {SITE_CONFIG.initials}
-                                            </span>
+                                        <span class="relative flex h-9 w-9 items-center justify-center">
+                                            <img
+                                                src="/icon.svg?v=yk4"
+                                                alt=format!("{} Crest", SITE_CONFIG.initials)
+                                                class="h-9 w-9 object-contain"
+                                            />
                                         </span>
                                         <span>"← ALL WORK"</span>
                                     </A>
