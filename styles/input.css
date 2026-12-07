@@ -89,11 +89,56 @@ body {
 }
 
 .arsenal-sticky-card {
-  top: calc(56px + var(--stack-idx, 0) * 28px);
+  top: calc(56px + var(--stack-idx, 0) * 24px);
 }
 
 @media (min-width: 640px) {
   .arsenal-sticky-card {
-    top: calc(56px + var(--stack-idx, 0) * 40px);
+    top: calc(56px + var(--stack-idx, 0) * 32px);
   }
+}
+
+.text-outline-ivory {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(248, 242, 234, 0.72);
+}
+
+.text-outline-crimson {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(181, 35, 40, 0.9);
+}
+
+.text-outline-watermark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(26, 22, 20, 0.14);
+}
+
+.text-outline-watermark-light {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(248, 242, 234, 0.14);
+}
+
+.chamfer-card {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+
+.receipt-perforated {
+  background-image:
+    radial-gradient(circle at 12px 0, var(--washi) 5px, transparent 5.5px),
+    radial-gradient(circle at 12px 100%, var(--washi) 5px, transparent 5.5px);
+  background-size: 24px 100%;
+  background-repeat: repeat-x;
+}
+
+.vol-book-wrap {
+  perspective: 1100px;
+}
+
+.vol-book {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vol-book-wrap:hover .vol-book {
+  transform: rotateY(-4deg) rotateX(2deg) translateY(-4px) !important;
 }

@@ -522,3 +522,85 @@ pub const FREELANCE_CONTRACTS: &[FreelanceContract] = &[
 
 pub const TIMELINES: &[&str] = &["1 Week Sprint", "2–4 Weeks", "1–2 Months", "Ongoing"];
 pub const BUDGETS: &[&str] = &["$300 – $800", "$800 – $2,000", "$2,000+", "Let's Discuss"];
+
+#[derive(Clone, Copy)]
+pub struct ProofSeal {
+    pub no: &'static str,
+    pub stamp: &'static str,
+    pub badge: &'static str,
+    pub title: &'static str,
+    pub venue: &'static str,
+    pub summary: &'static str,
+    pub built_label: &'static str,
+    pub href: &'static str,
+    pub external: bool,
+}
+
+pub const PROOF_SEALS: &[ProofSeal] = &[
+    ProofSeal {
+        no: "SEAL NO. 01",
+        stamp: "VERIFIED 完",
+        badge: "AMIHACKS PS-2",
+        title: "CITYPULSE JAIPUR TELEMETRY",
+        venue: "LIVE OPEN-METEO · ZOD CONTRACTS · SUPABASE",
+        summary: "Outage-aware civic signal dashboard unifying live weather/AQI with deterministic 3-day replay and Leaflet spatial mapping.",
+        built_label: "BUILT CITYPULSE",
+        href: "https://citypulse-iota-bice.vercel.app/",
+        external: true,
+    },
+    ProofSeal {
+        no: "SEAL NO. 02",
+        stamp: "SHIPPED 完",
+        badge: "CLIENT PRODUCTION",
+        title: "WISDOM COMPUTERS EDGE STORE",
+        venue: "PRATAP NAGAR, JAIPUR · CLOUDFLARE PAGES",
+        summary: "Production storefront, hardware repair bench, and Course Explorer with compressed media and direct WhatsApp Business conversion.",
+        built_label: "OPEN LIVE STORE",
+        href: "https://wisdom-computers.pages.dev",
+        external: true,
+    },
+    ProofSeal {
+        no: "SEAL NO. 03",
+        stamp: "OFFLINE 完",
+        badge: "LOCAL AI · WINDOWS",
+        title: "SHADOW-6 HINGLISH VOICE",
+        venue: "FASTER-WHISPER · LIVEWHISPER · HOTKEY IPC",
+        summary: "100% offline Windows system tray dictation converting bilingual Hindi + English speech into safe non-submitting Roman Hinglish.",
+        built_label: "READ CASE STUDY",
+        href: "/missions/shadow-6",
+        external: false,
+    },
+    ProofSeal {
+        no: "SEAL NO. 04",
+        stamp: "DEPLOYED 完",
+        badge: "AI DIAGNOSTICS",
+        title: "DEVSCOPE AI ANALYZER",
+        venue: "RESUME · LINKEDIN · GITHUB PROJECT GAPS",
+        summary: "Unified career intelligence scoring resume structure, repository depth, and target engineering role alignment live on Vercel.",
+        built_label: "LAUNCH DEVSCOPE",
+        href: "https://devscopeai-nine.vercel.app/",
+        external: true,
+    },
+    ProofSeal {
+        no: "SEAL NO. 05",
+        stamp: "COMPILED 完",
+        badge: "RUST + WASM",
+        title: "TSUSHIMA VOL. 01 MONOGRAPH",
+        venue: "LEPTOS CSR · TRUNK · GSAP · THREE.JS",
+        summary: "Hand-forged Ghost of Tsushima portfolio rewritten cleanly from Next.js into compiled Rust WebAssembly on Cloudflare Pages.",
+        built_label: "INSPECT GITHUB",
+        href: "https://github.com/agent-47-cyber/yatin-khandelwal-portfolio/tree/rust-wasm",
+        external: true,
+    },
+    ProofSeal {
+        no: "SEAL NO. 06",
+        stamp: "FORGED 完",
+        badge: "3D WEBGL · PRIVACY",
+        title: "ORBIT 3D & SYNTHID REMOVER",
+        venue: "R3F SPATIAL UI · LOCAL METADATA STRIPPER",
+        summary: "60 FPS orbital scene state machine paired with a local Python privacy tool for inspecting and stripping media metadata on device.",
+        built_label: "EXPLORE SIDE TALES",
+        href: "#work",
+        external: false,
+    },
+];

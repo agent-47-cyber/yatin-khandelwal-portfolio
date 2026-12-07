@@ -138,8 +138,8 @@ pub fn FreelanceSection() -> impl IntoView {
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/25 pb-8 mb-14">
                     <div>
                         <div class="flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase text-[#F8F2EA]/85 mb-3">
-                            <span class="font-jp text-base">"第五章"</span>
-                            <span>"CHAPTER 05 · FOR HIRE"</span>
+                            <span class="font-jp text-base">"第六章"</span>
+                            <span>"CHAPTER 06 · FOR HIRE"</span>
                         </div>
                         <h2 class="font-impact text-5xl sm:text-7xl uppercase leading-[0.9] text-[#F8F2EA]">
                             "FREELANCE & COMMISSIONS"

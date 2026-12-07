@@ -17,7 +17,9 @@ use crate::components::colophon::ContactColophon;
 use crate::components::freelance::FreelanceSection;
 use crate::components::hero_stage::TsushimaHeroStage;
 use crate::components::katana_rail::ScrollKatanaRail;
+use crate::components::marquee::{CrossMarqueeDivider, HeroDiagonalMarquee};
 use crate::components::preloader::TsushimaPreloader;
+use crate::components::receipts::ReceiptsSection;
 use crate::components::tales::TalesSection;
 use crate::components::top_bar::TsushimaTopBar;
 use crate::data::SITE_CONFIG;
@@ -52,6 +54,13 @@ fn KatanaCursorLayer() -> impl IntoView {
                     alt=""
                     class="h-16 w-16 object-contain pointer-events-none select-none"
                 />
+            </div>
+            <div
+                id="katana-inspect-pill"
+                aria-hidden="true"
+                class="pointer-events-none fixed top-0 left-0 z-[101] hidden lg:flex items-center gap-1.5 bg-[#B52328] text-[#F8F2EA] border border-[#F8F2EA]/50 px-2.5 py-1 font-mono text-[9px] font-semibold tracking-[0.2em] uppercase shadow-xl opacity-0 will-change-transform transition-opacity duration-150"
+            >
+                <span>"READ ↗"</span>
             </div>
         </>
     }
@@ -90,17 +99,20 @@ fn HomePage() -> impl IntoView {
             <div
                 id="tsushima-3d-stage"
                 aria-hidden="true"
-                class="pointer-events-none fixed inset-0 z-[15] opacity-35"
+                class="pointer-events-none fixed inset-0 w-screen h-screen z-[15] opacity-35 transition-opacity duration-300"
             />
             <TsushimaTopBar scroll_progress=scroll_progress />
             <ScrollKatanaRail scroll_progress=scroll_progress />
 
             <main>
                 <TsushimaHeroStage active_scene=active_scene />
+                <HeroDiagonalMarquee />
                 <TalesSection />
+                <CrossMarqueeDivider />
                 <ArsenalStackSection />
                 <CinemaReelSection />
                 <ChronicleSection />
+                <ReceiptsSection />
                 <FreelanceSection />
                 <ContactColophon />
             </main>

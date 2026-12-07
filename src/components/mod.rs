@@ -6,6 +6,8 @@ pub mod colophon;
 pub mod freelance;
 pub mod hero_stage;
 pub mod katana_rail;
+pub mod marquee;
 pub mod preloader;
+pub mod receipts;
 pub mod tales;
 pub mod top_bar;

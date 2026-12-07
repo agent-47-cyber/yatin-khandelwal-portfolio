@@ -60,7 +60,8 @@ pub fn TalesSection() -> impl IntoView {
                         view! {
                             <article
                                 data-tale-spread
-                                class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+                                data-tale-card
+                                class="group chamfer-card grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border border-[#1A1614]/15 bg-[#EFE6D8]/55 p-4 sm:p-6 transition-all duration-300 hover:bg-[#110E0D] hover:border-[#B52328] hover:shadow-2xl"
                             >
                                 <div
                                     data-tale-frame
@@ -70,7 +71,7 @@ pub fn TalesSection() -> impl IntoView {
                                         src=mission.image
                                         alt=format!("{} — Ghost of Tsushima visual", mission.title)
                                         data-tale-media
-                                        class="h-[112%] w-full object-cover"
+                                        class="h-[112%] w-full object-cover grayscale-[35%] contrast-110 transition-all duration-500 group-hover:grayscale-0 group-hover:scale-[1.03]"
                                     />
                                     <div class="absolute top-4 left-4 flex items-center gap-2 z-10">
                                         <span class="seal-crimson px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] uppercase">
@@ -80,30 +81,33 @@ pub fn TalesSection() -> impl IntoView {
                                             {mission.status}
                                         </span>
                                     </div>
+                                    <span class="hidden sm:inline-block absolute bottom-3 right-3 bg-[#110E0D]/85 text-[#F8F2EA] px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] uppercase opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                                        "INSPECT MISSION ↗"
+                                    </span>
                                 </div>
 
-                                <div class=format!("lg:col-span-5 space-y-5 {text_order}")>
+                                <div class=format!("lg:col-span-5 space-y-5 transition-colors duration-300 {text_order}")>
                                     <div data-tale-num class="flex items-baseline gap-4">
                                         <span class="font-impact text-5xl sm:text-6xl text-[#B52328] leading-none">
                                             {num}
                                         </span>
-                                        <span class="font-mono text-[11px] tracking-[0.2em] text-[#62584F] uppercase">
+                                        <span class="font-mono text-[11px] tracking-[0.2em] text-[#62584F] group-hover:text-[#A89E91] uppercase transition-colors">
                                             {format!("{} · {}", mission.badge, mission.year)}
                                         </span>
                                     </div>
 
                                     <div data-tale-title>
-                                        <h3 class="font-impact text-4xl sm:text-5xl uppercase text-[#1A1614] leading-[0.95]">
+                                        <h3 class="font-impact text-4xl sm:text-5xl uppercase text-[#1A1614] group-hover:text-[#F8F2EA] leading-[0.95] transition-colors">
                                             {mission.title}
                                         </h3>
-                                        <p class="mt-2 font-serif italic text-xl text-[#62584F]">
+                                        <p class="mt-2 font-serif italic text-xl text-[#62584F] group-hover:text-[#D8CFC3] transition-colors">
                                             {mission.subtitle}
                                         </p>
                                     </div>
 
                                     <p
                                         data-tale-summary
-                                        class="font-serif text-lg leading-relaxed text-[#2D2722]"
+                                        class="font-serif text-lg leading-relaxed text-[#2D2722] group-hover:text-[#F8F2EA]/85 transition-colors"
                                     >
                                         {mission.summary}
                                     </p>
@@ -112,7 +116,7 @@ pub fn TalesSection() -> impl IntoView {
                                         {mission.stack.iter().map(|tech| view! {
                                             <span
                                                 data-tale-pill
-                                                class="border border-[#1A1614]/20 px-2.5 py-0.5 font-mono text-[10px] uppercase text-[#1A1614]"
+                                                class="border border-[#1A1614]/20 group-hover:border-white/25 px-2.5 py-0.5 font-mono text-[10px] uppercase text-[#1A1614] group-hover:text-[#F8F2EA] transition-colors"
                                             >
                                                 {*tech}
                                             </span>
@@ -121,11 +125,11 @@ pub fn TalesSection() -> impl IntoView {
 
                                     <div
                                         data-tale-actions
-                                        class="pt-3 border-t border-[#1A1614]/14 flex flex-wrap items-center gap-4"
+                                        class="pt-3 border-t border-[#1A1614]/14 group-hover:border-white/15 flex flex-wrap items-center gap-4 transition-colors"
                                     >
                                         <A
                                             href=format!("/missions/{}", mission.slug)
-                                            attr:class="inline-flex items-stretch bg-[#1A1614] text-[#F8F2EA] hover:bg-[#B52328] transition-colors"
+                                            attr:class="inline-flex items-stretch bg-[#1A1614] group-hover:bg-[#B52328] text-[#F8F2EA] hover:opacity-90 transition-colors"
                                         >
                                             <span class="px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] uppercase flex items-center gap-2">
                                                 <span>"READ CASE STUDY"</span>
@@ -137,7 +141,7 @@ pub fn TalesSection() -> impl IntoView {
                                             href=mission.github_url
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            class="inline-flex items-center gap-1.5 font-mono text-xs uppercase text-[#1A1614] hover:text-[#B52328]"
+                                            class="inline-flex items-center gap-1.5 font-mono text-xs uppercase text-[#1A1614] group-hover:text-[#F8F2EA] hover:text-[#B52328] transition-colors"
                                         >
                                             <GitHubMark class="h-3.5 w-3.5" />
                                             <span>"GITHUB ↗"</span>
@@ -148,7 +152,7 @@ pub fn TalesSection() -> impl IntoView {
                                                 href=url
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                class="inline-flex items-center gap-1.5 font-mono text-xs uppercase font-semibold text-[#B52328] hover:underline"
+                                                class="inline-flex items-center gap-1.5 font-mono text-xs uppercase font-semibold text-[#B52328] group-hover:text-[#C98E27] hover:underline transition-colors"
                                             >
                                                 <span>"LIVE SITE ↗"</span>
                                             </a>

@@ -13,7 +13,8 @@ const CHAPTERS: &[RailChapter] = &[
     RailChapter { id: "#stack", roman: "III", label: "Stack" },
     RailChapter { id: "#reel", roman: "IV", label: "30 Frames" },
     RailChapter { id: "#story", roman: "V", label: "Chronicle" },
-    RailChapter { id: "#services", roman: "VI", label: "For Hire" },
+    RailChapter { id: "#receipts", roman: "VI", label: "Proof Seals" },
+    RailChapter { id: "#services", roman: "VII", label: "For Hire" },
 ];
 
 #[component]

@@ -32,18 +32,34 @@ pub fn CinemaReelSection() -> impl IntoView {
         <section
             id="reel"
             aria-label="Full stack. No fluff. Real ship."
-            class="ink-surface py-20 sm:py-28 overflow-hidden border-t border-white/10"
+            class="relative ink-surface py-20 sm:py-28 overflow-hidden border-t border-white/10"
         >
-            <div class="relative z-20 mx-auto max-w-7xl px-5 sm:px-8 mb-14 space-y-2 select-none">
-                <p data-stmt-left class="font-impact text-5xl sm:text-8xl uppercase leading-[0.9] text-[#F8F2EA]">
-                    "FULL STACK."
-                </p>
-                <p data-stmt-right class="font-impact text-5xl sm:text-8xl uppercase leading-[0.9] text-[#B52328] text-right">
-                    "NO FLUFF."
-                </p>
-                <p data-stmt-left class="font-impact text-5xl sm:text-8xl uppercase leading-[0.9] text-[#F8F2EA]">
-                    "REAL SHIP."
-                </p>
+            <div class="relative z-20 mx-auto max-w-7xl px-5 sm:px-8 mb-14 py-6 select-none overflow-hidden">
+                <div
+                    data-reel-eyes
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-36 sm:h-52 overflow-hidden opacity-40"
+                >
+                    <img
+                        src="/tsushima/gallery/tsushima-23.jpg"
+                        alt=""
+                        class="h-full w-full object-cover object-center grayscale contrast-125"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#110E0D] via-[#110E0D]/45 to-[#110E0D]" />
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#110E0D] via-transparent to-[#110E0D]" />
+                </div>
+
+                <div class="relative z-10 space-y-2">
+                    <p data-stmt-left class="font-impact text-5xl sm:text-8xl uppercase leading-[0.9] text-[#F8F2EA]">
+                        "FULL STACK."
+                    </p>
+                    <p data-stmt-right class="font-impact text-5xl sm:text-8xl uppercase leading-[0.9] text-outline-ivory text-right">
+                        "NO FLUFF."
+                    </p>
+                    <p data-stmt-left class="font-impact text-5xl sm:text-8xl uppercase leading-[0.9] text-[#B52328]">
+                        "REAL SHIP."
+                    </p>
+                </div>
             </div>
 
             <div data-reel-wrap class="relative z-20 space-y-4">

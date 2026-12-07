@@ -7,8 +7,14 @@ pub fn ChronicleSection() -> impl IntoView {
     view! {
         <section
             id="story"
-            class="washi-surface overflow-x-clip py-24 sm:py-32 px-5 sm:px-8 border-t border-[#1A1614]/12"
+            class="relative washi-surface overflow-x-clip py-24 sm:py-32 px-5 sm:px-8 border-t border-[#1A1614]/12"
         >
+            <span
+                aria-hidden="true"
+                class="pointer-events-none select-none hidden md:block absolute top-8 right-10 font-impact text-[11rem] leading-none text-outline-watermark"
+            >
+                "04"
+            </span>
             <div class="relative z-20 mx-auto max-w-7xl">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#1A1614]/15 pb-8 mb-14">
                     <div>
@@ -80,8 +86,11 @@ pub fn ChronicleSection() -> impl IntoView {
                         >
                             <div>
                                 <div class="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] uppercase mb-3">
-                                    <span class="seal-crimson px-2 py-0.5 font-semibold">
-                                        {format!("{} · {}", idx + 3, entry.tag)}
+                                    <span class="seal-crimson px-2 py-0.5 font-semibold inline-flex items-center gap-1.5">
+                                        {(idx == 0).then(|| view! {
+                                            <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                        })}
+                                        <span>{format!("{} · {}", idx + 3, entry.tag)}</span>
                                     </span>
                                     <span class="text-[#62584F]">{entry.period}</span>
                                 </div>

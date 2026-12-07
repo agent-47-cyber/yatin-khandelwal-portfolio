@@ -13,8 +13,9 @@ const NAV_ITEMS: &[NavItem] = &[
     NavItem { id: "#work", num: "02", label: "TALES" },
     NavItem { id: "#stack", num: "03", label: "STACK" },
     NavItem { id: "#story", num: "04", label: "CHRONICLE" },
-    NavItem { id: "#services", num: "05", label: "FOR HIRE" },
-    NavItem { id: "#contact", num: "06", label: "CONTACT" },
+    NavItem { id: "#receipts", num: "05", label: "SEALS" },
+    NavItem { id: "#services", num: "06", label: "FOR HIRE" },
+    NavItem { id: "#contact", num: "07", label: "CONTACT" },
 ];
 
 #[component]
@@ -51,7 +52,7 @@ pub fn TsushimaTopBar(scroll_progress: ReadSignal<f64>) -> impl IntoView {
                     </span>
                 </button>
 
-                <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+                <nav aria-label="Primary" class="hidden lg:flex items-center gap-4 xl:gap-5">
                     {NAV_ITEMS.iter().map(|item| {
                         let id = item.id;
                         view! {

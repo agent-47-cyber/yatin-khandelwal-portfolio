@@ -31,7 +31,7 @@ pub fn ArsenalStackSection() -> impl IntoView {
                     </div>
                 </div>
 
-                <div class="relative pb-12 space-y-6">
+                <div class="relative pb-20 space-y-10">
                     {ARSENAL_DECK.iter().enumerate().map(|(idx, layer)| {
                         let is_accent = layer.is_accent_card;
                         let card_bg = if is_accent {
@@ -64,7 +64,7 @@ pub fn ArsenalStackSection() -> impl IntoView {
                             <div
                                 data-stack-card
                                 style=format!("--stack-idx: {idx};")
-                                class=format!("arsenal-sticky-card sticky min-h-[52vh] sm:min-h-[60vh] border-t border-white/20 overflow-hidden shadow-2xl flex flex-col justify-between origin-top {card_bg}")
+                                class=format!("arsenal-sticky-card sticky min-h-[56vh] sm:min-h-[64vh] border-t border-white/20 overflow-hidden shadow-2xl flex flex-col justify-between origin-top {card_bg}")
                             >
                                 <img
                                     src=layer.bg
@@ -85,7 +85,7 @@ pub fn ArsenalStackSection() -> impl IntoView {
                                     </span>
                                 </div>
 
-                                <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center px-5 sm:px-10 py-10">
+                                <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start lg:items-center px-5 sm:px-10 pt-8 pb-14">
                                     <div data-stack-title class="lg:col-span-5">
                                         <h3 class="font-impact text-5xl sm:text-7xl lg:text-8xl uppercase leading-[0.88] tracking-tight text-[#F8F2EA]">
                                             {layer.label}

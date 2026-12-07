@@ -129,6 +129,7 @@ function initCursorAndSlashes() {
   const canvas = document.getElementById("katana-slash-canvas");
   const katanaEl = document.getElementById("katana-cursor-blade");
   const ringEl = document.getElementById("katana-cursor-ring");
+  const inspectEl = document.getElementById("katana-inspect-pill");
   const ctx = canvas ? canvas.getContext("2d") : null;
 
   if (canvas) {
@@ -159,6 +160,7 @@ function initCursorAndSlashes() {
     angle: baseAngle,
     targetAngle: baseAngle,
     hover: false,
+    inspect: false,
     swing: 0,
     visible: false,
   };
@@ -197,6 +199,11 @@ function initCursorAndSlashes() {
       target &&
         typeof target.closest === "function" &&
         target.closest('a, button, input, textarea, select, [role="button"]')
+    );
+    pos.inspect = Boolean(
+      target &&
+        typeof target.closest === "function" &&
+        target.closest('[data-tale-card], [data-receipt-card]')
     );
   };
 
@@ -273,6 +280,11 @@ function initCursorAndSlashes() {
       ringEl.style.opacity =
         pos.visible && (pos.hover || pos.swing > 0) ? "1" : "0";
       ringEl.style.transform = `translate3d(${pos.x - 16}px, ${pos.y - 16}px, 0) scale(${pos.swing > 0 ? 1.55 : 1})`;
+    }
+
+    if (desktopActive && inspectEl) {
+      inspectEl.style.opacity = pos.visible && pos.inspect ? "1" : "0";
+      inspectEl.style.transform = `translate3d(${pos.x + 28}px, ${pos.y - 10}px, 0)`;
     }
 
     if (ctx && canvas) {
@@ -473,76 +485,146 @@ function initThreeStage() {
     side: THREE.DoubleSide,
   });
 
-  // Model 1: Sakai Katana
+  // Model 1: Articulated Sakai Katana + Unsheathing Lacquered Saya
   const katanaGroup = new THREE.Group();
-  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.11, 3.3, 0.035), steelMat);
-  blade.position.y = 0.8;
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.35, 4), steelMat);
-  tip.position.y = 2.6;
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.11, 3.4, 0.036), steelMat);
+  blade.position.y = 0.85;
+  const hamon = new THREE.Mesh(new THREE.BoxGeometry(0.025, 3.25, 0.042), crimsonMat);
+  hamon.position.set(0.045, 0.85, 0);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.072, 0.38, 4), steelMat);
+  tip.position.y = 2.72;
   tip.rotation.y = Math.PI * 0.25;
-  const tsuba = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.06, 8), goldMat);
+
+  // Spoked Gold Tsuba Guard
+  const tsuba = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.065, 16), goldMat);
   tsuba.position.y = -0.85;
-  const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.08, 1.05, 12), lacquerMat);
-  hilt.position.y = -1.4;
-  const pommel = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.025, 8, 20), crimsonMat);
-  pommel.position.y = -1.96;
-  katanaGroup.add(blade, tip, tsuba, hilt, pommel);
+  const tsubaRim = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.035, 8, 24), lacquerMat);
+  tsubaRim.rotation.x = Math.PI * 0.5;
+  tsubaRim.position.y = -0.85;
+
+  // Diamond-wrapped Tsuka Hilt
+  const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.084, 1.12, 12), lacquerMat);
+  hilt.position.y = -1.44;
+  for (let w = 0; w < 6; w++) {
+    const wrapRing = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.018, 6, 12), crimsonMat);
+    wrapRing.rotation.x = Math.PI * 0.5;
+    wrapRing.rotation.y = w % 2 === 0 ? 0.35 : -0.35;
+    wrapRing.position.y = -1.04 - w * 0.16;
+    katanaGroup.add(wrapRing);
+  }
+  const pommel = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.028, 8, 20), crimsonMat);
+  pommel.position.y = -2.02;
+
+  // Separate Lacquered Saya (slides open along blade as you scroll down)
+  const sayaGroup = new THREE.Group();
+  const sayaBody = new THREE.Mesh(new THREE.BoxGeometry(0.165, 3.65, 0.085), lacquerMat);
+  sayaBody.position.y = 1.02;
+  const koiguchi = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.14, 12), goldMat);
+  koiguchi.position.y = -0.78;
+  const sageo = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.03, 8, 16), crimsonMat);
+  sageo.rotation.x = Math.PI * 0.5;
+  sageo.position.y = -0.22;
+  sayaGroup.add(sayaBody, koiguchi, sageo);
+  katanaGroup.add(blade, hamon, tip, tsuba, tsubaRim, hilt, pommel, sayaGroup);
   scene.add(katanaGroup);
 
-  // Model 2: Makimono Scroll + Orbiting Kunai Trio
+  // Model 2: Unrolling Makimono Scroll + 3 Orbiting Faceted Kunai
   const scrollGroup = new THREE.Group();
   const paper = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.85, 0.85, 1.85, 24, 1, true, -0.7, 1.4),
+    new THREE.CylinderGeometry(0.88, 0.88, 1.95, 28, 1, true, -0.85, 1.7),
     parchmentMat
   );
   paper.rotation.z = Math.PI * 0.5;
   scrollGroup.add(paper);
-  const rollerGeo = new THREE.CylinderGeometry(0.09, 0.09, 2.25, 14);
+
+  const silkTie = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.035, 8, 28, Math.PI * 0.55), crimsonMat);
+  silkTie.rotation.z = Math.PI * 0.5;
+  silkTie.rotation.x = -0.8;
+  scrollGroup.add(silkTie);
+
+  const rollerGeo = new THREE.CylinderGeometry(0.095, 0.095, 2.38, 16);
+  const capGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.14, 12);
   const rollerL = new THREE.Mesh(rollerGeo, lacquerMat);
   rollerL.rotation.z = Math.PI * 0.5;
-  rollerL.position.set(0, 0.56, 0.6);
+  rollerL.position.set(0, 0.62, 0.62);
+  const capL1 = new THREE.Mesh(capGeo, goldMat);
+  capL1.rotation.z = Math.PI * 0.5;
+  capL1.position.set(-1.18, 0.62, 0.62);
+  const capL2 = capL1.clone();
+  capL2.position.x = 1.18;
+
   const rollerR = new THREE.Mesh(rollerGeo, lacquerMat);
   rollerR.rotation.z = Math.PI * 0.5;
-  rollerR.position.set(0, -0.56, 0.6);
-  scrollGroup.add(rollerL, rollerR);
+  rollerR.position.set(0, -0.62, 0.62);
+  const capR1 = capL1.clone();
+  capR1.position.set(-1.18, -0.62, 0.62);
+  const capR2 = capL1.clone();
+  capR2.position.set(1.18, -0.62, 0.62);
+  scrollGroup.add(rollerL, capL1, capL2, rollerR, capR1, capR2);
+
+  const kunaiOrbit = new THREE.Group();
   for (let k = 0; k < 3; k++) {
     const kunai = new THREE.Group();
-    const kBlade = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.58, 4), steelMat);
-    kBlade.position.y = 0.25;
-    const kRing = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.02, 8, 16), goldMat);
-    kRing.position.y = -0.25;
-    kunai.add(kBlade, kRing);
+    const kBlade = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.64, 4), steelMat);
+    kBlade.position.y = 0.28;
+    const kGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 0.34, 8), crimsonMat);
+    kGrip.position.y = -0.14;
+    const kRing = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.024, 8, 16), goldMat);
+    kRing.position.y = -0.36;
+    kunai.add(kBlade, kGrip, kRing);
     const a = (k * Math.PI * 2) / 3;
-    kunai.position.set(Math.cos(a) * 1.45, Math.sin(a) * 1.15, 0.3);
+    kunai.position.set(Math.cos(a) * 1.55, Math.sin(a) * 1.25, 0.25);
     kunai.rotation.z = a - Math.PI * 0.5;
-    scrollGroup.add(kunai);
+    kunaiOrbit.add(kunai);
   }
+  scrollGroup.add(kunaiOrbit);
   scene.add(scrollGroup);
 
-  // Model 3: Roningasa + Torii halo
+  // Model 3: Layered Roningasa Straw Hat + Twin Samurai Crescent Horns & Torii Halo
   const kasaGroup = new THREE.Group();
   kasaGroup.add(
-    new THREE.Mesh(new THREE.ConeGeometry(1.55, 0.52, 28, 1, true), parchmentMat)
+    new THREE.Mesh(new THREE.ConeGeometry(1.6, 0.56, 32, 1, true), parchmentMat)
   );
-  const rimTorii = new THREE.Mesh(new THREE.TorusGeometry(1.54, 0.035, 8, 36), crimsonMat);
+  const browBand = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.032, 8, 28), lacquerMat);
+  browBand.rotation.x = Math.PI * 0.5;
+  browBand.position.y = -0.05;
+  const hornGeo = new THREE.ConeGeometry(0.085, 0.78, 4);
+  const hornL = new THREE.Mesh(hornGeo, goldMat);
+  hornL.position.set(-0.34, 0.32, 0.58);
+  hornL.rotation.z = 0.55;
+  hornL.rotation.x = -0.25;
+  const hornR = new THREE.Mesh(hornGeo, goldMat);
+  hornR.position.set(0.34, 0.32, 0.58);
+  hornR.rotation.z = -0.55;
+  hornR.rotation.x = -0.25;
+
+  const rimTorii = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.038, 8, 40), crimsonMat);
   rimTorii.rotation.x = Math.PI * 0.5;
-  rimTorii.position.y = -0.25;
-  const innerHalo = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.025, 8, 48), goldMat);
+  rimTorii.position.y = -0.27;
+  const innerHalo = new THREE.Mesh(new THREE.TorusGeometry(1.96, 0.028, 8, 48), goldMat);
   innerHalo.rotation.x = Math.PI * 0.35;
-  kasaGroup.add(rimTorii, innerHalo);
+  kasaGroup.add(browBand, hornL, hornR, rimTorii, innerHalo);
   scene.add(kasaGroup);
 
-  // Model 4: Sakai Twin-Crest Seal
+  // Model 4: Forged Sakai Kamon Twin-Mountain Crest + Orbiting Ember Ring
   const crestGroup = new THREE.Group();
-  crestGroup.add(new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.09, 14, 48), crimsonMat));
-  crestGroup.add(new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.045, 10, 36), goldMat));
-  const peakTop = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), steelMat);
-  peakTop.scale.set(1.25, 0.75, 0.35);
-  peakTop.position.y = 0.25;
-  const peakBot = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), crimsonMat);
-  peakBot.scale.set(1.15, 0.7, 0.35);
-  peakBot.position.y = -0.3;
-  crestGroup.add(peakTop, peakBot);
+  crestGroup.add(new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.095, 14, 48), crimsonMat));
+  crestGroup.add(new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.048, 10, 36), goldMat));
+  const peakTop = new THREE.Mesh(new THREE.OctahedronGeometry(0.58, 0), steelMat);
+  peakTop.scale.set(1.28, 0.78, 0.36);
+  peakTop.position.y = 0.28;
+  const peakBot = new THREE.Mesh(new THREE.OctahedronGeometry(0.48, 0), crimsonMat);
+  peakBot.scale.set(1.18, 0.72, 0.36);
+  peakBot.position.y = -0.32;
+  const emberRing = new THREE.Group();
+  const emberGeo = new THREE.OctahedronGeometry(0.055, 0);
+  for (let eIdx = 0; eIdx < 24; eIdx++) {
+    const spark = new THREE.Mesh(emberGeo, eIdx % 2 === 0 ? goldMat : crimsonMat);
+    const ea = (eIdx * Math.PI * 2) / 24;
+    spark.position.set(Math.cos(ea) * 1.68, Math.sin(ea) * 1.68, Math.sin(ea * 3) * 0.25);
+    emberRing.add(spark);
+  }
+  crestGroup.add(peakTop, peakBot, emberRing);
   scene.add(crestGroup);
 
   const models = [katanaGroup, scrollGroup, kasaGroup, crestGroup];
@@ -576,14 +658,26 @@ function initThreeStage() {
     const w = window.innerWidth;
     const isMobile = w < 640;
     const isTablet = w >= 640 && w < 1024;
-    const offsetX = isMobile ? 0 : isTablet ? 2.0 : 2.95;
+    const offsetX = isMobile ? 1.15 : isTablet ? 2.15 : 3.25;
+
+    // Subtle surface-aware visibility: brighter on obsidian dark chapters, cleaner over Washi paper
+    const inDarkBand = (smoothP < 0.23) || (smoothP > 0.44 && smoothP < 0.66) || (smoothP > 0.88);
+    container.style.opacity = isMobile ? (inDarkBand ? "0.24" : "0.14") : (inDarkBand ? "0.42" : "0.24");
 
     const bands = [
-      [0.0, 0.32],
-      [0.26, 0.58],
-      [0.52, 0.8],
-      [0.74, 1.05],
+      [0.0, 0.30],
+      [0.22, 0.54],
+      [0.48, 0.78],
+      [0.70, 1.05],
     ];
+
+    // Bidirectional sub-articulation tied 1:1 to scroll
+    const unsheatheT = Math.max(0, Math.min(1, smoothP / 0.24));
+    sayaGroup.position.y = unsheatheT * 1.95;
+    sayaGroup.position.x = unsheatheT * 0.16;
+    kunaiOrbit.rotation.z = tick * 0.75 + smoothP * Math.PI * 3.0;
+    emberRing.rotation.z = -tick * 0.55 - smoothP * Math.PI * 2.5;
+    emberRing.rotation.x = Math.sin(tick * 0.8) * 0.35;
 
     models.forEach((group, idx) => {
       const [start, end] = bands[idx];
@@ -597,21 +691,21 @@ function initThreeStage() {
         return;
       }
       group.visible = true;
-      const baseScale = (isMobile ? 0.52 : isTablet ? 0.72 : 0.92) * weight;
+      const baseScale = (isMobile ? 0.44 : isTablet ? 0.7 : 0.94) * weight;
       group.scale.setScalar(baseScale);
 
       const sideSign = idx % 2 === 0 ? 1 : -1;
-      group.position.x = sideSign * offsetX + pointer.x * 0.35;
-      group.position.y = Math.sin(tick + idx) * 0.16 - pointer.y * 0.28;
-      group.position.z = -1.6 + weight * 1.4;
+      group.position.x = sideSign * offsetX + pointer.x * 0.38;
+      group.position.y = Math.sin(tick + idx) * 0.18 - pointer.y * 0.28;
+      group.position.z = -1.5 + weight * 1.35;
 
       group.rotation.y =
-        tick * (idx === 0 ? 0.38 : 0.55) +
-        smoothP * Math.PI * 2.2 +
-        pointer.x * 0.45;
-      group.rotation.x = (idx === 2 ? 0.42 : 0.18) + pointer.y * 0.25;
+        tick * (idx === 0 ? 0.36 : 0.52) +
+        smoothP * Math.PI * 2.4 +
+        pointer.x * 0.48;
+      group.rotation.x = (idx === 2 ? 0.42 : 0.18) + pointer.y * 0.26;
       group.rotation.z =
-        idx === 0 ? -0.45 + smoothP * 0.8 : Math.sin(tick * 0.7) * 0.15;
+        idx === 0 ? -0.42 + smoothP * 0.85 : Math.sin(tick * 0.7) * 0.15;
     });
 
     renderer.render(scene, camera);
@@ -836,6 +930,58 @@ function initScrollAnimations(onHeroSceneChange) {
       }
     }
 
+    // Hero -> Tales diagonal marquee + Cross-hatched dual marquee bands
+    if (document.querySelector("[data-marquee-hero]")) {
+      gsap.fromTo(
+        "[data-marquee-hero]",
+        { xPercent: 0 },
+        {
+          xPercent: -18,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "[data-marquee-hero]",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        }
+      );
+    }
+
+    if (document.querySelector("[data-marquee-band-a]")) {
+      gsap.fromTo(
+        "[data-marquee-band-a]",
+        { xPercent: 0 },
+        {
+          xPercent: -22,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "[data-marquee-cross]",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.65,
+          },
+        }
+      );
+    }
+
+    if (document.querySelector("[data-marquee-band-b]")) {
+      gsap.fromTo(
+        "[data-marquee-band-b]",
+        { xPercent: -22 },
+        {
+          xPercent: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "[data-marquee-cross]",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.65,
+          },
+        }
+      );
+    }
+
     // Chapter 02: Tales header & spreads
     if (document.querySelector("[data-tales-header]")) {
       const hdrTl = gsap.timeline({
@@ -942,6 +1088,23 @@ function initScrollAnimations(onHeroSceneChange) {
     // Cinema Reel
     const reelSection = document.getElementById("reel");
     if (reelSection) {
+      if (document.querySelector("[data-reel-eyes]")) {
+        gsap.fromTo(
+          "[data-reel-eyes]",
+          { scale: 1.0, opacity: 0.35 },
+          {
+            scale: 1.12,
+            opacity: 0.55,
+            ease: "none",
+            scrollTrigger: {
+              trigger: reelSection,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.7,
+            },
+          }
+        );
+      }
       gsap.to("[data-stmt-left]", {
         xPercent: -8, ease: "none",
         scrollTrigger: { trigger: reelSection, start: "top bottom", end: "center top", scrub: 0.7 },
@@ -965,19 +1128,61 @@ function initScrollAnimations(onHeroSceneChange) {
     if (storyEl) {
       gsap.fromTo("[data-chronicle-kasa]", { x: 52, y: -18, rotation: 10, opacity: 0 }, {
         x: 0, y: 0, rotation: 0, opacity: 1, ease: "power2.out",
-        scrollTrigger: { trigger: storyEl, start: "top 92%", end: "top 58%", scrub: 0.55 },
+        scrollTrigger: { trigger: storyEl, start: "top 92%", end: "top 64%", scrub: 0.55 },
       });
       gsap.fromTo("[data-chronicle-left]", { x: -46, opacity: 0 }, {
         x: 0, opacity: 1, duration: 0.65, ease: "power3.out",
-        scrollTrigger: { trigger: "[data-chronicle-top]", start: "top 95%", end: "top 52%", scrub: 0.55 },
+        scrollTrigger: { trigger: "[data-chronicle-top]", start: "top 96%", end: "top 66%", scrub: 0.55 },
       });
       gsap.fromTo("[data-chronicle-right]", { x: 46, opacity: 0 }, {
         x: 0, opacity: 1, duration: 0.65, ease: "power3.out",
-        scrollTrigger: { trigger: "[data-chronicle-top]", start: "top 95%", end: "top 52%", scrub: 0.55 },
+        scrollTrigger: { trigger: "[data-chronicle-top]", start: "top 96%", end: "top 66%", scrub: 0.55 },
       });
-      gsap.fromTo("[data-chronicle-milestone]", { y: 52, scale: 0.94, opacity: 0 }, {
-        y: 0, scale: 1, opacity: 1, duration: 0.6, stagger: 0.12, ease: "power3.out",
-        scrollTrigger: { trigger: "[data-chronicle-milestones]", start: "top 95%", end: "top 54%", scrub: 0.55 },
+      gsap.fromTo("[data-chronicle-milestone]", { y: 40, scale: 0.95, opacity: 0 }, {
+        y: 0, scale: 1, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power3.out",
+        scrollTrigger: { trigger: "[data-chronicle-milestones]", start: "top 96%", end: "top 68%", scrub: 0.5 },
+      });
+    }
+
+    // Chapter 05: Proof Seals / Bounty Receipts (bidirectional + stamp slam)
+    const receiptsEl = document.getElementById("receipts");
+    if (receiptsEl) {
+      gsap.fromTo(
+        "[data-receipt-card]",
+        { y: 44, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "[data-receipts-grid]",
+            start: "top 94%",
+            end: "top 48%",
+            scrub: 0.5,
+          },
+        }
+      );
+
+      gsap.utils.toArray("[data-receipt-stamp]").forEach((stamp) => {
+        gsap.fromTo(
+          stamp,
+          { scale: 2.0, rotation: -22, opacity: 0 },
+          {
+            scale: 1,
+            rotation: -6,
+            opacity: 1,
+            duration: 0.5,
+            ease: "back.out(1.6)",
+            scrollTrigger: {
+              trigger: stamp,
+              start: "top 92%",
+              end: "top 66%",
+              scrub: 0.45,
+            },
+          }
+        );
       });
     }
 
@@ -998,13 +1203,32 @@ function initScrollAnimations(onHeroSceneChange) {
       });
     }
 
-    // Chapter 06: Contact Footer
+    // Chapter 07: Contact Footer & Vol. 01 3D Book
     const contactEl = document.getElementById("contact");
     if (contactEl) {
       gsap.fromTo("[data-contact-reveal]", { y: 36, opacity: 0 }, {
         y: 0, opacity: 1, duration: 0.65, stagger: 0.1, ease: "power3.out",
         scrollTrigger: { trigger: contactEl, start: "top 98%", end: "top 72%", scrub: 0.5 },
       });
+      if (document.querySelector("[data-vol-book]")) {
+        gsap.fromTo(
+          "[data-vol-book]",
+          { rotateY: -30, y: 36, opacity: 0 },
+          {
+            rotateY: -14,
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: "[data-vol-book]",
+              start: "top 96%",
+              end: "top 68%",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
     }
   });
 

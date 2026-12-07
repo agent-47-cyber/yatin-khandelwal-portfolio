@@ -39,12 +39,12 @@ pub fn TsushimaHeroStage(active_scene: ReadSignal<usize>) -> impl IntoView {
                 />
 
                 <div class="relative z-20 mx-auto max-w-7xl h-full px-5 sm:px-8 pt-20 pb-6 sm:pt-24 sm:pb-10 flex flex-col justify-between text-[#F8F2EA]">
-                    <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase">
-                        <div class="flex items-center gap-3 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.22em] uppercase">
+                        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                             <span class="seal-crimson px-2 py-0.5 font-jp text-xs font-semibold whitespace-nowrap shrink-0">
                                 {move || HERO_CHAPTER_SCENES[active_scene.get().min(total - 1)].kanji}
                             </span>
-                            <span class="text-[#F8F2EA]/85 truncate">
+                            <span class="text-[#F8F2EA]/85 leading-snug">
                                 {move || {
                                     let s = HERO_CHAPTER_SCENES[active_scene.get().min(total - 1)];
                                     format!("{} / 0{} · {}", s.index, total, s.role_tag)
@@ -133,6 +133,21 @@ pub fn TsushimaHeroStage(active_scene: ReadSignal<usize>) -> impl IntoView {
                                 </div>
                             }
                         }).collect_view()}
+                    </div>
+
+                    <div class="hidden md:flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 border-t border-white/15 pt-3 pb-1 font-mono text-[10px] tracking-[0.15em] uppercase text-[#A89E91]">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#B52328] font-semibold shrink-0">"NOW //"</span>
+                            <span class="text-[#F8F2EA]/90">"SKIT JAIPUR · B.TECH CSE · LIVE BUILDS"</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#C98E27] font-semibold shrink-0">"STACK //"</span>
+                            <span class="text-[#F8F2EA]/90">"RUST WASM · NEXT.JS · THREE.JS · GSAP"</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                            <span class="text-[#F8F2EA]/90">"OPEN TO FREELANCE & INTERNSHIPS"</span>
+                        </div>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4">
