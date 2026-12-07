@@ -11,7 +11,9 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@fingerprintjs/botd": "^2.0.0",
     "@tailwindcss/cli": "^4.3.5",
+    "javascript-obfuscator": "^5.11.0",
     "tailwindcss": "^4.3.5"
   }
 }
