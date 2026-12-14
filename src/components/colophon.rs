@@ -135,7 +135,7 @@ pub fn ContactColophon() -> impl IntoView {
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 font-mono text-[10px] tracking-[0.16em] uppercase">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 font-mono text-[10px] tracking-[0.16em] uppercase">
                         <a
                             href="https://citypulse-iota-bice.vercel.app/"
                             target="_blank"
@@ -161,6 +161,15 @@ pub fn ContactColophon() -> impl IntoView {
                             class="flex items-center justify-between border border-white/12 bg-black/25 px-4 py-2.5 text-[#F8F2EA]/75 hover:border-[#B52328] hover:text-[#F8F2EA] transition-colors"
                         >
                             <span>"WISDOM STORE"</span>
+                            <span class="text-[#B52328]">"↗"</span>
+                        </a>
+                        <a
+                            href="https://maharshichyavana.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex items-center justify-between border border-white/12 bg-black/25 px-4 py-2.5 text-[#F8F2EA]/75 hover:border-[#B52328] hover:text-[#F8F2EA] transition-colors"
+                        >
+                            <span>"MAHARSHI CHYAVANA"</span>
                             <span class="text-[#B52328]">"↗"</span>
                         </a>
                     </div>

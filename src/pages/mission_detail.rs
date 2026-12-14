@@ -106,15 +106,17 @@ pub fn MissionDetailPage() -> impl IntoView {
                                                     "Live site ↗"
                                                 </a>
                                             })}
-                                            <a
-                                                href=mission.github_url
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                class="inline-flex items-center gap-1 text-[#1A1614] underline hover:text-[#B52328]"
-                                            >
-                                                <GitHubMark class="h-3.5 w-3.5" />
-                                                <span>"GitHub ↗"</span>
-                                            </a>
+                                            {mission.github_url.map(|url| view! {
+                                                <a
+                                                    href=url
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="inline-flex items-center gap-1 text-[#1A1614] underline hover:text-[#B52328]"
+                                                >
+                                                    <GitHubMark class="h-3.5 w-3.5" />
+                                                    <span>"GitHub ↗"</span>
+                                                </a>
+                                            })}
                                         </div>
                                     </div>
                                 </div>

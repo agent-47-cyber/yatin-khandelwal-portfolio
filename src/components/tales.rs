@@ -201,15 +201,17 @@ pub fn TalesSection() -> impl IntoView {
                                             <span>"→"</span>
                                         </A>
 
-                                        <a
-                                            href=mission.github_url
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#1A1614] group-hover:text-[#F8F2EA] hover:text-[#B52328] transition-colors"
-                                        >
-                                            <GitHubMark class="h-3.5 w-3.5" />
-                                            <span>"GITHUB ↗"</span>
-                                        </a>
+                                        {mission.github_url.map(|url| view! {
+                                            <a
+                                                href=url
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#1A1614] group-hover:text-[#F8F2EA] hover:text-[#B52328] transition-colors"
+                                            >
+                                                <GitHubMark class="h-3.5 w-3.5" />
+                                                <span>"GITHUB ↗"</span>
+                                            </a>
+                                        })}
 
                                         {mission.live_url.map(|url| view! {
                                             <a
