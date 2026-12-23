@@ -122,22 +122,38 @@ pub fn MissionDetailPage() -> impl IntoView {
                                 </div>
 
                                 {match mission.secondary_image {
-                                    Some(sec_img) => view! {
-                                        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
-                                            <figure class="border-2 border-[#1A1614]/85 bg-[#110E0D] overflow-hidden shadow-xl">
-                                                <img src=mission.image alt=format!("{} — General Controls", mission.title) class="w-full h-auto object-cover" />
-                                                <figcaption class="px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F2EA]/80 border-t border-white/15">
-                                                    "01 // GENERAL & ROMAN HINGLISH CONTROLS"
-                                                </figcaption>
-                                            </figure>
-                                            <figure class="border-2 border-[#1A1614]/85 bg-[#110E0D] overflow-hidden shadow-xl">
-                                                <img src=sec_img alt=format!("{} — Local Whisper Models", mission.title) class="w-full h-auto object-cover" />
-                                                <figcaption class="px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F2EA]/80 border-t border-white/15">
-                                                    "02 // LOCAL FASTER-WHISPER MODEL MANAGER"
-                                                </figcaption>
-                                            </figure>
-                                        </div>
-                                    }.into_any(),
+                                    Some(sec_img) => {
+                                        let (alt_1, cap_1, alt_2, cap_2) = match mission.slug {
+                                            "fraudlens" => (
+                                                "TX-0001956 — Risk Score, SHAP & Map",
+                                                "01 // TX-0001956 RISK SCORE, TREESHAP & GEO MAP",
+                                                "Self-Hosted Qwen3 8B Investigator",
+                                                "02 // LIVE SELF-HOSTED QWEN3 8B INVESTIGATOR (3/3 TOOLS)",
+                                            ),
+                                            _ => (
+                                                "General Controls",
+                                                "01 // GENERAL & ROMAN HINGLISH CONTROLS",
+                                                "Local Whisper Models",
+                                                "02 // LOCAL FASTER-WHISPER MODEL MANAGER",
+                                            ),
+                                        };
+                                        view! {
+                                            <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+                                                <figure class="border-2 border-[#1A1614]/85 bg-[#110E0D] overflow-hidden shadow-xl">
+                                                    <img src=mission.image alt=format!("{} — {}", mission.title, alt_1) class="w-full h-auto object-cover" />
+                                                    <figcaption class="px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F2EA]/80 border-t border-white/15">
+                                                        {cap_1}
+                                                    </figcaption>
+                                                </figure>
+                                                <figure class="border-2 border-[#1A1614]/85 bg-[#110E0D] overflow-hidden shadow-xl">
+                                                    <img src=sec_img alt=format!("{} — {}", mission.title, alt_2) class="w-full h-auto object-cover" />
+                                                    <figcaption class="px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#F8F2EA]/80 border-t border-white/15">
+                                                        {cap_2}
+                                                    </figcaption>
+                                                </figure>
+                                            </div>
+                                        }.into_any()
+                                    }
                                     None => view! {
                                         <div class="mt-10 border-2 border-[#1A1614]/85 bg-[#110E0D] overflow-hidden shadow-xl">
                                             <img src=mission.image alt=format!("{} — Live Interface", mission.title) class="w-full h-auto max-h-[620px] object-cover object-top" />
